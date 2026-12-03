@@ -32,7 +32,7 @@
     const h = [t("tbl.size"), waist ? t("tbl.waist") : t("tbl.width"), t("tbl.length")];
     return `<div class="overflow-x-auto"><table class="size-table"><thead><tr>${h.map(x => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   };
-  const card = (a, b, rows, w) => `<div class="min-w-0"><h3 class="text-[1.9rem]">${a}</h3><p class="mt-1.5 mb-3.5 font-display text-[.78rem] font-semibold uppercase tracking-[.16em] text-muted">${b}</p>${table(rows, w)}</div>`;
+  const card = (a, b, rows, w) => `<div class="min-w-0"><h3 class="text-[1.9rem]">${a}</h3><p class="sz-for">${String(b).split(/,\s*/).map(x => `<span>${x}</span>`).join("")}</p>${table(rows, w)}</div>`;
   function renderSizes() {
     const a = $("#panel-adult"), k = $("#panel-kids"); if (!a || !k) return;
     a.innerHTML = card(t("sz.tops"), t("sz.tops.for"), D.ADULT_TOPS) + card(t("sz.up"), t("sz.up.for"), D.ADULT_UP) + card(t("sz.shorts"), t("sz.shorts.for"), D.ADULT_SHORTS, true);
@@ -72,7 +72,6 @@
     const ORDER = ["Jersey", "Polo", "Chinese collar", "Shirt", "Long sleeves", "Shorts", "Singlet", "Warmer"];
     const rank = tp => (ORDER.indexOf(tp) + 1 || 99);
     const types = ["All", ...[...new Set(designs.all.map(d => d.type).filter(Boolean))].sort((a, b) => rank(a) - rank(b))];
-    if (designs.all.some(d => d.set)) types.push(SETS);
     $("#design-filters").innerHTML = types.length > 2 ? types.map(tp =>
       `<button type="button" data-type="${esc(tp)}" aria-pressed="${tp === designs.filter}" class="chip shrink-0 cursor-pointer transition-colors hover:border-mint aria-pressed:border-mint aria-pressed:bg-mint aria-pressed:text-[#04110e]">${tp === SETS ? '<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h4v6"/></svg>' : ""}${esc(lang === "tl" ? (TYPE_TL[tp] || tp) : (tp === SETS ? "Matching sets" : tp))}</button>`).join("") : "";
     let list = designs.all;
@@ -168,6 +167,7 @@
           ${field("od-qty", tl ? "Dami" : "Quantity", `type="number" min="1" max="9999" inputmode="numeric" placeholder="15"`)}
         </div>
         ${field("od-note", tl ? "Ibang detalye" : "Other details", `type="text" maxlength="140" placeholder="${tl ? "hal. Kailangan bago Dis 15, ibang kulay" : "e.g. Need it by Dec 15, different colors"}"`)}
+        <p class="flex items-start gap-2.5 border border-mint/60 bg-mint/10 px-3.5 py-2.5 text-[.92rem] text-paper"><svg viewBox="0 0 24 24" class="mt-0.5 size-4.5 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>${tl ? "Nakadepende ang final na presyo sa tela at dami. Ipapadala namin ang quote mo sa Messenger." : "Final price depends on fabric and quantity. We'll send your quote on Messenger."}</span></p>
         <div class="grid gap-2 border-l-2 border-mint bg-ink px-4 py-3">
           <span class="font-display text-[.72rem] font-bold uppercase tracking-[.2em] text-mint">${tl ? "Mensaheng ipapadala" : "Your message"}</span>
           <p id="od-preview" class="text-[.95rem]"></p>
@@ -199,6 +199,11 @@
     }).catch(() => { $("#designs").innerHTML = `<p class="text-muted">Designs couldn't load. Open the site through Live Server or GitHub Pages.</p>`; });
     $("#design-filters").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; designs.filter = b.dataset.type; designs.shown = PAGE; renderDesigns(); });
     $("#designs-more").addEventListener("click", () => { designs.shown += PAGE; renderDesigns(); });
+    // Price list: tapping a product name shows that type in the designs below (the scroll is done by the in-page link handler)
+    $$("[data-show-type]").forEach(a => a.addEventListener("click", () => {
+      const tp = a.dataset.showType;
+      designs.filter = designs.all.some(d => d.type === tp) ? tp : "All"; designs.shown = PAGE; renderDesigns();
+    }));
   }
 
   /* ---------- About page staff (from data/team.json) ---------- */
@@ -206,7 +211,7 @@
   const ROLE_TL = {
     "Production Manager": "Production Manager", "Production Assistant": "Production Assistant",
     "Graphic Designer": "Graphic Designer", "Social Media Manager": "Social Media Manager",
-    "Customer Service Representative": "Customer Service", "On-call Staff": "On-call na staff"
+    "Customer Service Representative": "Customer Service", "On-call Staff": "On-call na staff", "Tailor": "Mananahi"
   };
   const initials = n => String(n || "").replace(/\b[A-Z]\.\s*/g, "").split(/\s+/).filter(Boolean).map(w => w[0]).filter((c, i, arr) => i === 0 || i === arr.length - 1).join("").toUpperCase();
   function renderStaff() {
@@ -232,7 +237,8 @@
   }
 
   /* ---------- Reviews page team photos (from data/photos.json) ---------- */
-  const photos = { all: [], shown: 12 };
+  const PHOTO_PAGE = () => (matchMedia("(min-width: 640px)").matches ? 32 : 12);   // 4 across x 8 rows on tablets and up
+  const photos = { all: [], shown: 0 };
   function renderPhotos() {
     const grid = document.getElementById("photos-grid"); if (!grid || !photos.all.length) return;
     const e = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -244,9 +250,9 @@
   }
   if (document.getElementById("photos-grid")) {
     fetch("data/photos.json", { cache: "no-cache" }).then(r => r.json()).then(list => {
-      photos.all = Array.isArray(list) ? list.filter(p => p && p.image) : []; renderPhotos();
+      photos.all = Array.isArray(list) ? list.filter(p => p && p.image) : []; photos.shown = PHOTO_PAGE(); renderPhotos();
     }).catch(() => {});
-    document.getElementById("photos-more").addEventListener("click", () => { photos.shown += 12; renderPhotos(); });
+    document.getElementById("photos-more").addEventListener("click", () => { photos.shown += PHOTO_PAGE(); renderPhotos(); });
   }
 
   function applyLang(l) {
@@ -317,6 +323,40 @@
       setTimeout(pick, 750);
     }));
     pick();
+  }
+
+  /* ---------- How to order: step-by-step walkthrough ---------- */
+  const stepper = $("[data-stepper]");
+  if (stepper) {
+    const sTabs = $$('[role="tab"]', stepper), sPanels = $$('[role="tabpanel"]', stepper);
+    let cur = 0;
+    stepper.classList.add("is-js");
+    const show = (i, focus) => {
+      i = Math.max(0, Math.min(sTabs.length - 1, i));
+      sPanels.forEach((p, k) => { p.classList.toggle("is-on", k === i); p.classList.toggle("is-left", k < i); p.setAttribute("aria-hidden", String(k !== i)); });
+      sTabs.forEach((b, k) => { b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; b.classList.toggle("is-done", k < i); });
+      $(".st-bar i", stepper).style.width = ((i + 1) / sTabs.length * 100) + "%";
+      $(".st-back", stepper).disabled = i === 0;
+      const last = i === sTabs.length - 1;
+      $(".st-next-t", stepper).textContent = last ? t("st.size") || "Find your size" : `${t("st.next") || "Next"}: ${sTabs[i + 1].querySelector(".st-tab-t").textContent.replace(/\.$/, "")}`;
+      $(".st-count", stepper).textContent = `${t("st.step") || "Step"} ${i + 1} / ${sTabs.length}`;
+      cur = i; if (focus) sTabs[i].focus();
+    };
+    sTabs.forEach((b, k) => b.addEventListener("click", () => show(k)));
+    $('[role="tablist"]', stepper).addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1, true); }
+    });
+    $(".st-back", stepper).addEventListener("click", () => show(cur - 1));
+    $(".st-next", stepper).addEventListener("click", () => {
+      if (cur < sTabs.length - 1) return show(cur + 1);
+      const sz = $("#sizes"); if (sz) scrollTo({ top: sz.getBoundingClientRect().top + scrollY - offset(), behavior: "instant" });
+    });
+    let x0 = null;   // swipe left / right on phones
+    $(".st-panels", stepper).addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $(".st-panels", stepper).addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(() => show(cur), 0); });
+    show(0);
   }
 
   /* ---------- Size tabs ---------- */

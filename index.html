@@ -245,67 +245,236 @@
     </div>
   </section>
 
-  <!-- EXPLORE: links to the other pages -->
-  <section class="section">
-    <div class="wrap">
-      <div class="mb-10 grid gap-5 md:mb-16">
-        <p class="label" data-i18n="ex.label">Explore</p>
-        <h2 class="title-lg"><span data-i18n="ex.t1">Take a</span> <span class="text-mint" data-i18n="ex.t2">look around.</span></h2>
+  <!-- FRESH FROM THE SHOP: finished orders on release day, sliding left to right -->
+  <section class="section overflow-hidden border-t border-line" id="mockups" aria-labelledby="mockups-title">
+    <div class="wrap mb-10 grid gap-6 md:mb-12">
+      <div class="grid gap-6">
+        <p class="label" data-i18n="mk.label">Fresh from the shop</p>
+        <h2 id="mockups-title" class="title-lg"><span data-i18n="mk.t1">Printed. Packed.</span> <span class="text-mint" data-i18n="mk.t2">Ready.</span></h2>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <a href="work.html" data-rv-item data-hot class="group relative block aspect-4/3 overflow-hidden bg-ink-2 sm:aspect-3/4">
-          <img src="img/reapers.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover grayscale-35 transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
-          <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-transparent"></div>
-          <svg class="absolute top-5 right-5 size-7 text-paper transition-transform group-hover:translate-x-1 group-hover:text-mint"><use href="#arrow"/></svg>
-          <div class="absolute inset-x-0 bottom-0 grid gap-2 p-5 md:p-6">
-            <small class="font-display text-sm font-bold tracking-[.2em] text-mint">01</small>
-            <h3 class="text-[2.6rem] transition-colors group-hover:text-mint" data-i18n="nav.work">Our work</h3>
-            <p class="text-[.95rem] text-muted-2" data-i18n="ex.work.d">Six recent orders and our layout studio.</p>
-          </div>
-        </a>
-        <a href="products.html" data-rv-item data-hot class="group relative block aspect-4/3 overflow-hidden bg-ink-2 sm:aspect-3/4">
-          <img src="img/polo-sanvicente.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover grayscale-35 transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
-          <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-transparent"></div>
-          <svg class="absolute top-5 right-5 size-7 text-paper transition-transform group-hover:translate-x-1 group-hover:text-mint"><use href="#arrow"/></svg>
-          <div class="absolute inset-x-0 bottom-0 grid gap-2 p-5 md:p-6">
-            <small class="font-display text-sm font-bold tracking-[.2em] text-mint">02</small>
-            <h3 class="text-[2.6rem] transition-colors group-hover:text-mint" data-i18n="nav.products">Products</h3>
-            <p class="text-[.95rem] text-muted-2" data-i18n="ex.prod.d">Prices and 8 fabric options.</p>
-          </div>
-        </a>
-        <a href="order.html" data-rv-item data-hot class="group relative block aspect-4/3 overflow-hidden bg-ink-2 sm:aspect-3/4">
-          <img src="img/designs/m-pickle.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover grayscale-35 transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
-          <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-transparent"></div>
-          <svg class="absolute top-5 right-5 size-7 text-paper transition-transform group-hover:translate-x-1 group-hover:text-mint"><use href="#arrow"/></svg>
-          <div class="absolute inset-x-0 bottom-0 grid gap-2 p-5 md:p-6">
-            <small class="font-display text-sm font-bold tracking-[.2em] text-mint">03</small>
-            <h3 class="text-[2.6rem] transition-colors group-hover:text-mint" data-i18n="nav.order">How to order</h3>
-            <p class="text-[.95rem] text-muted-2" data-i18n="ex.order.d">3 steps, payment and size chart.</p>
-          </div>
-        </a>
-        <a href="reviews.html" data-rv-item data-hot class="group relative block aspect-4/3 overflow-hidden bg-ink-2 sm:aspect-3/4">
-          <img src="img/cl-titans.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover grayscale-35 transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
-          <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-transparent"></div>
-          <svg class="absolute top-5 right-5 size-7 text-paper transition-transform group-hover:translate-x-1 group-hover:text-mint"><use href="#arrow"/></svg>
-          <div class="absolute inset-x-0 bottom-0 grid gap-2 p-5 md:p-6">
-            <small class="font-display text-sm font-bold tracking-[.2em] text-mint">04</small>
-            <h3 class="text-[2.6rem] transition-colors group-hover:text-mint" data-i18n="nav.reviews">Reviews</h3>
-            <p class="text-[.95rem] text-muted-2" data-i18n="ex.rev.d">What 500+ teams say.</p>
-          </div>
-        </a>
+      <p class="lede" data-i18n="mk.lede">Real orders on release day, photographed in our shop before they go to the team. Tap one for a closer look.</p>
+    </div>
+    <div class="teams-strip" role="region" aria-label="Finished orders">
+      <div class="teams-track teams-track-rev">
+        <button type="button" data-zoom data-src="img/work/orange-fighting-marlins.jpg" data-cap="Orange Fighting Marlins · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/orange-fighting-marlins.jpg" alt="Orange Fighting Marlins jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Orange Fighting Marlins</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/teachers-month-polo.jpg" data-cap="National Teachers&#x27; Month · Polo" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/teachers-month-polo.jpg" alt="National Teachers&#x27; Month polo order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">National Teachers&#x27; Month</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/tnhs-hawks.jpg" data-cap="TNHS &#x27;91 Hawks · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/tnhs-hawks.jpg" alt="TNHS &#x27;91 Hawks jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">TNHS &#x27;91 Hawks</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/lakandangal.jpg" data-cap="Lakandangal · Chinese collar" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/lakandangal.jpg" alt="Lakandangal chinese collar order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Chinese collar</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Lakandangal</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/colets-go.jpg" data-cap="The Colets Go · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/colets-go.jpg" alt="The Colets Go jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">The Colets Go</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/san-vicente.jpg" data-cap="San Vicente · Polo" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/san-vicente.jpg" alt="San Vicente polo order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">San Vicente</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/pboyz.jpg" data-cap="PBoyz · Shirt" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/pboyz.jpg" alt="PBoyz shirt order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">PBoyz</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/titans-united.jpg" data-cap="Titans United · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/titans-united.jpg" alt="Titans United jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Titans United</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/nueva-ecija.jpg" data-cap="Nueva Ecija pre-service teachers · Polo" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/nueva-ecija.jpg" alt="Nueva Ecija pre-service teachers polo order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Nueva Ecija pre-service teachers</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/sdo-tabaco.jpg" data-cap="SDO Tabaco City · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/sdo-tabaco.jpg" alt="SDO Tabaco City jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">SDO Tabaco City</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/t1.jpg" data-cap="T1 · Polo" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/t1.jpg" alt="T1 polo order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">T1</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/house-phoenix.jpg" data-cap="ACC ML · House Phoenix · Shirt" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/house-phoenix.jpg" alt="ACC ML · House Phoenix shirt order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">ACC ML · House Phoenix</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/zone-4.jpg" data-cap="Zone 4 · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/zone-4.jpg" alt="Zone 4 jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Zone 4</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/dolce-maria.jpg" data-cap="Dolce Maria · Polo" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/dolce-maria.jpg" alt="Dolce Maria polo order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Dolce Maria</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/tabaco-neu.jpg" data-cap="Tabaco City NEU · Polo and jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/tabaco-neu.jpg" alt="Tabaco City NEU polo and jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo and jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Tabaco City NEU</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/bridge-reapers.jpg" data-cap="Bridge Reapers · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/bridge-reapers.jpg" alt="Bridge Reapers jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Bridge Reapers</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/peace-officers.jpg" data-cap="Peace Officers · Psychology · Polo" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/peace-officers.jpg" alt="Peace Officers · Psychology polo order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Peace Officers · Psychology</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/the-club-32.jpg" data-cap="The Club 32 · Shirt" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/the-club-32.jpg" alt="The Club 32 shirt order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">The Club 32</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/tcdj-nacocow.jpg" data-cap="TCDJ · Nacocow 2026 · Jersey" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/tcdj-nacocow.jpg" alt="TCDJ · Nacocow 2026 jersey order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">TCDJ · Nacocow 2026</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/infinet.jpg" data-cap="Infinet · Shirt" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/infinet.jpg" alt="Infinet shirt order in the Sublimo shop" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Infinet</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/orange-fighting-marlins.jpg" data-cap="Orange Fighting Marlins · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/orange-fighting-marlins.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Orange Fighting Marlins</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/teachers-month-polo.jpg" data-cap="National Teachers&#x27; Month · Polo" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/teachers-month-polo.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">National Teachers&#x27; Month</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/tnhs-hawks.jpg" data-cap="TNHS &#x27;91 Hawks · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/tnhs-hawks.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">TNHS &#x27;91 Hawks</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/lakandangal.jpg" data-cap="Lakandangal · Chinese collar" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/lakandangal.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Chinese collar</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Lakandangal</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/colets-go.jpg" data-cap="The Colets Go · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/colets-go.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">The Colets Go</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/san-vicente.jpg" data-cap="San Vicente · Polo" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/san-vicente.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">San Vicente</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/pboyz.jpg" data-cap="PBoyz · Shirt" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/pboyz.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">PBoyz</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/titans-united.jpg" data-cap="Titans United · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/titans-united.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Titans United</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/nueva-ecija.jpg" data-cap="Nueva Ecija pre-service teachers · Polo" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/nueva-ecija.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Nueva Ecija pre-service teachers</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/sdo-tabaco.jpg" data-cap="SDO Tabaco City · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/sdo-tabaco.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">SDO Tabaco City</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/t1.jpg" data-cap="T1 · Polo" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/t1.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">T1</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/house-phoenix.jpg" data-cap="ACC ML · House Phoenix · Shirt" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/house-phoenix.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">ACC ML · House Phoenix</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/zone-4.jpg" data-cap="Zone 4 · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/zone-4.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Zone 4</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/dolce-maria.jpg" data-cap="Dolce Maria · Polo" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/dolce-maria.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Dolce Maria</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/tabaco-neu.jpg" data-cap="Tabaco City NEU · Polo and jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/tabaco-neu.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo and jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Tabaco City NEU</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/bridge-reapers.jpg" data-cap="Bridge Reapers · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/bridge-reapers.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Bridge Reapers</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/peace-officers.jpg" data-cap="Peace Officers · Psychology · Polo" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/peace-officers.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Polo</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Peace Officers · Psychology</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/the-club-32.jpg" data-cap="The Club 32 · Shirt" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/the-club-32.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">The Club 32</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/tcdj-nacocow.jpg" data-cap="TCDJ · Nacocow 2026 · Jersey" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/tcdj-nacocow.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Jersey</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">TCDJ · Nacocow 2026</span></span>
+        </button>
+        <button type="button" data-zoom data-src="img/work/infinet.jpg" data-cap="Infinet · Shirt" aria-hidden="true" tabindex="-1" class="group relative aspect-square h-[clamp(200px,26vw,320px)] shrink-0 cursor-zoom-in overflow-hidden border border-line bg-ink-2">
+          <img src="img/strip/infinet.jpg" alt="" width="520" height="520" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-3.5 pt-10 pb-3 text-left"><small class="block font-display text-[.68rem] font-bold uppercase tracking-[.2em] text-mint">Shirt</small><span class="font-display text-[.82rem] font-bold uppercase tracking-[.14em]">Infinet</span></span>
+        </button>
       </div>
+    </div>
+    <div class="wrap mt-8 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-[.95rem] text-muted-2" data-i18n="mk.note">10 pcs and up? The layout is free.</p>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="final section overflow-hidden text-center">
-    <div class="wrap">
-      <p class="label plain justify-center" data-i18n="cta.label">Ready when you are</p>
-      <h2 class="title-xl mt-6"><span data-i18n="cta.t1">Let's make</span><br><span class="text-mint" data-i18n="cta.t2">yours.</span></h2>
-      <p class="lede mx-auto mt-7" data-i18n="cta.lede">Send your idea and quantity on Messenger. We'll reply with a quote, and the layout is free for 10 pcs and up.</p>
-      <div class="mt-10 flex flex-wrap justify-center gap-3">
-        <a class="btn btn-acc" href="https://m.me/sublimoph" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#msgr"/></svg><span data-i18n="cta.order">Order on Messenger</span></a>
-        <a class="btn" href="order.html#contact" data-i18n="nav.contact">Contact</a>
+  <!-- FAQ: the most common questions, ending with a way to message us -->
+  <section class="section border-t border-line" id="faq">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-8">
+      <div class="grid content-start gap-6">
+        <p class="label" data-i18n="faq.label">FAQ</p>
+        <h2 class="title-lg lg:text-[clamp(3rem,4.6vw,4.4rem)]"><span data-i18n="faq.t1">Got</span> <span class="text-mint" data-i18n="faq.t2">questions?</span></h2>
+        <p class="lede" data-i18n="faq.lede">The things teams ask us most. Anything else, just message us.</p>
+      </div>
+      <div class="border-t border-line lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <details data-rv-item class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-bold uppercase leading-[1.05]" data-i18n="faq.q1">Can I order just a few pieces?</span>
+            <span class="grid size-10 shrink-0 place-items-center border border-line text-mint" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="max-w-[62ch] pb-7 text-[1.05rem] text-muted-2 [&_strong]:text-paper" data-i18n-html="faq.q1a">Yes. We take small orders too. For less than 10 pcs, the layout is <strong>₱500</strong>, and a rush order adds a <strong>₱500</strong> rush fee.</p>
+        </details>
+        <details data-rv-item class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-bold uppercase leading-[1.05]" data-i18n="faq.q2">I don't have a design yet. Can you make one?</span>
+            <span class="grid size-10 shrink-0 place-items-center border border-line text-mint" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="max-w-[62ch] pb-7 text-[1.05rem] text-muted-2 [&_strong]:text-paper" data-i18n-html="faq.q2a">Yes. Send your team name, colors and a rough idea on Messenger. Our layout artists make a print-ready mockup, <strong>free for 10 pcs and up</strong> and ₱500 for less than 10 pcs. You approve it before we print.</p>
+        </details>
+        <details data-rv-item class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-bold uppercase leading-[1.05]" data-i18n="faq.q5">How long will my order take?</span>
+            <span class="grid size-10 shrink-0 place-items-center border border-line text-mint" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="max-w-[62ch] pb-7 text-[1.05rem] text-muted-2 [&_strong]:text-paper" data-i18n-html="faq.q5a">Standard orders take <strong>5–7 days</strong> and bulk orders <strong>10–21 days</strong>, depending on our production load. Need it sooner? Rush orders are ready in <strong>1–4 days</strong>.</p>
+        </details>
+        <details data-rv-item class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-bold uppercase leading-[1.05]" data-i18n="faq.q6">How do I pay?</span>
+            <span class="grid size-10 shrink-0 place-items-center border border-line text-mint" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="max-w-[62ch] pb-7 text-[1.05rem] text-muted-2 [&_strong]:text-paper" data-i18n-html="faq.q6a">Pay a <strong>50% downpayment</strong> to start production and the remaining 50% before release. We accept cash, GCash and bank transfer.</p>
+        </details>
+        <details data-rv-item class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-bold uppercase leading-[1.05]" data-i18n="faq.q7">Do you deliver?</span>
+            <span class="grid size-10 shrink-0 place-items-center border border-line text-mint" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="max-w-[62ch] pb-7 text-[1.05rem] text-muted-2 [&_strong]:text-paper" data-i18n-html="faq.q7a">Yes. Pick up at our shop in Tabaco City, get <strong>free delivery within Tabaco City</strong>, or have it shipped anywhere in the Philippines via J&amp;T.</p>
+        </details>
+      </div>
+      <div class="grid content-start gap-4 self-start border border-mint bg-mint/10 p-5 md:p-6 lg:col-start-1 lg:row-start-2">
+        <p class="font-display text-[clamp(1.5rem,2.4vw,1.9rem)] font-extrabold uppercase leading-none" data-i18n="faq.still">Still have a question?</p>
+        <p class="text-muted-2" data-i18n="faq.still.d">Message us and we'll get back to you right away.</p>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-acc btn-sm" href="https://m.me/sublimoph" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#msgr"/></svg><span data-i18n="cta.order">Order on Messenger</span></a>
+          <a class="btn btn-sm" href="order.html#contact" data-i18n="nav.contact">Contact</a>
+        </div>
       </div>
     </div>
   </section>
@@ -320,5 +489,6 @@
 <script src="js/data.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>

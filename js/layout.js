@@ -6,10 +6,9 @@
 (function () {
   const NAV = [
     { href: "index.html",    key: "nav.home",     label: "Home" },
-    { href: "work.html",     key: "nav.work",     label: "Our work" },
-    { href: "products.html", key: "nav.products", label: "Products" },
-    { href: "order.html",    key: "nav.order",    label: "How to order" },
     { href: "reviews.html",  key: "nav.reviews",  label: "Reviews" },
+    { href: "order.html",    key: "nav.order",    label: "How to order" },
+    { href: "products.html", key: "nav.products", label: "Products" },
     { href: "about.html",    key: "nav.about",    label: "About" }
   ];
   const MESSENGER = "https://m.me/sublimoph";

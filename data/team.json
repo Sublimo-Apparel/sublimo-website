@@ -2,31 +2,36 @@
   {
     "name": "Mark Justin Bon",
     "role": "Production Manager",
-    "photo": ""
+    "photo": "img/team/mark-justin-bon.jpg"
   },
   {
     "name": "Lemuel John Belgar",
     "role": "Production Assistant",
-    "photo": ""
+    "photo": "img/team/lemuel-john-belgar.jpg"
   },
   {
     "name": "John Paul Uy",
     "role": "Graphic Designer",
-    "photo": ""
+    "photo": "img/team/john-paul-uy.jpg"
   },
   {
     "name": "Kenneth Miles Serrano",
     "role": "Graphic Designer",
-    "photo": ""
-  },
-  {
-    "name": "Arnaldo Torres Lovino",
-    "role": "Social Media Manager",
-    "photo": ""
+    "photo": "img/team/kenneth-miles-serrano.jpg"
   },
   {
     "name": "Shane Mae Q. Grabol",
     "role": "Customer Service Representative",
-    "photo": ""
+    "photo": "img/team/shane-mae-grabol.jpg"
+  },
+  {
+    "name": "Kuya Dyoms",
+    "role": "Tailor",
+    "photo": "img/team/kuya-dyoms.jpg"
+  },
+  {
+    "name": "Ate Glads",
+    "role": "Tailor",
+    "photo": "img/team/ate-glads.jpg"
   }
 ]

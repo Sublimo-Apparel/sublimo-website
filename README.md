@@ -9,9 +9,8 @@ A multi-page, fully responsive website (mobile + desktop) built with **HTML, Tai
 
 | Page | File | Sections (sub-navbar) |
 |---|---|---|
-| Home | `index.html` | Hero, intro + stats, "Explore" links to every page |
-| Our work | `work.html` | Orders · More work · Layout studio |
-| Products | `products.html` | Prices · Fabrics |
+| Home | `index.html` | Hero, intro + stats, team photo strip, mockup strip, FAQ |
+| Products | `products.html` | Prices · Fabrics · Designs |
 | How to order | `order.html` | Steps · Fees & payment · Size chart · Contact |
 | Reviews | `reviews.html` | Reviews · Team photos |
 | About | `about.html` | Our story · The owners · Podcast · The shop · What we stand for |
@@ -22,7 +21,7 @@ Every page shares the same **top navbar** (it collapses into a full-screen menu 
 
 ```
 sublimo-website/
-├── index.html, work.html, products.html, order.html, reviews.html, about.html
+├── index.html, products.html, work.html (redirect), order.html, reviews.html, about.html
 ├── src/
 │   └── input.css     # Tailwind source: brand colors, fonts, custom components  ← edit this
 ├── css/
@@ -92,7 +91,7 @@ Brand colors are defined once in `src/input.css` under `@theme` and become utili
 
 ## Adding layout designs yourself (Pages CMS)
 
-The Layout studio designs on **Our work** come from `data/designs.json`, and their images live in `img/designs/`. You can add, edit or remove them from a simple admin form using [Pages CMS](https://pagescms.org), which is free. Only people with access to your GitHub repository can sign in and make changes.
+The designs on **Products** come from `data/designs.json`, and their images live in `img/designs/`. You can add, edit or remove them from a simple admin form using [Pages CMS](https://pagescms.org), which is free. Only people with access to your GitHub repository can sign in and make changes.
 
 **One-time setup** (after the site is on GitHub):
 1. Go to [app.pagescms.org](https://app.pagescms.org) and choose **Sign in with GitHub**.
@@ -108,7 +107,7 @@ The first 6 designs show on the page, with a **Show more designs** button for th
 
 To let a staff member help, invite them from Pages CMS or add them as a collaborator on the GitHub repository. You can remove their access any time.
 
-> The designs are loaded with JavaScript, so open the site through Live Server or GitHub Pages. Double-clicking `work.html` won't load them.
+> The designs are loaded with JavaScript, so open the site through Live Server or GitHub Pages. Double-clicking `products.html` won't load them.
 
 ## Editing content
 

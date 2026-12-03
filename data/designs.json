@@ -1,5 +1,21 @@
 [
   {
+    "image": "img/designs/sublimo-beyond-the-limit.jpg",
+    "name": "Sublimo · Beyond the Limit",
+    "type": "Singlet",
+    "description": "Black mesh singlet with blue chevrons that fade into an electric-blue hem.",
+    "description_tl": "Itim na mesh singlet na may asul na chevron na kumukupas papunta sa asul na laylayan.",
+    "added": "2026-12-03"
+  },
+  {
+    "image": "img/designs/isla-de-penafrancia.jpg",
+    "name": "Isla de Peñafrancia",
+    "type": "Warmer",
+    "description": "Navy hooded warmer with white sleeves and hood, script lettering and a big back number.",
+    "description_tl": "Navy na warmer na may hood, puting manggas at hood, script na sulat at malaking numero sa likod.",
+    "added": "2026-12-03"
+  },
+  {
     "image": "img/designs/tabaco-rider-express.jpg",
     "name": "Tabaco Rider Express",
     "type": "Long sleeves",
