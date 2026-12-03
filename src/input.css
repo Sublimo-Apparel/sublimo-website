@@ -102,8 +102,8 @@
   .burger[aria-expanded="true"] i:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); }
 
   /* Mobile menu overlay */
-  .menu nav a { @apply flex items-baseline gap-4.5 py-1.5 font-display font-extrabold uppercase leading-none transition-colors hover:text-mint; font-size: clamp(2.6rem, 8vw, 5.4rem); }
-  .menu nav a small { @apply min-w-7 text-[.9rem] font-bold tracking-[.2em] text-mint; }
+  .menu nav a { @apply flex items-baseline gap-4 border-b border-line py-3.5 font-display font-extrabold uppercase leading-none transition-colors hover:text-mint; font-size: clamp(1.75rem, 6vw, 3.4rem); }
+  .menu nav a small { @apply min-w-7 text-[.8rem] font-bold tracking-[.2em] text-mint; }
   .menu nav a[aria-current="page"] { @apply text-mint; }
 
   /* Section sub-navbar (sticky under the header) */
