@@ -60,13 +60,10 @@
         <p class="label" data-i18n="ph.label">Teams wearing Sublimo</p>
         <h2 class="title-lg"><span data-i18n="ph.t1">Worn by</span> <span class="text-mint" data-i18n="ph.t2">them.</span></h2>
       </div>
-      <div class="grid auto-rows-[clamp(140px,14vw,190px)] grid-cols-2 gap-2 md:grid-cols-6">
-        <figure data-rv-item class="col-span-2 row-span-2 overflow-hidden"><img src="img/cl-college.jpg" alt="Large college group in matching light blue shirts" loading="lazy" decoding="async" class="size-full object-cover grayscale-40 transition duration-500 hover:grayscale-0"></figure>
-        <figure data-rv-item class="row-span-2 overflow-hidden"><img src="img/cl-sanmarcos.jpg" alt="Two players in San Marcos jerseys" loading="lazy" decoding="async" class="size-full object-cover grayscale-40 transition duration-500 hover:grayscale-0"></figure>
-        <figure data-rv-item class="col-span-2 overflow-hidden max-md:col-span-1 max-md:row-span-2"><img src="img/cl-team-blue.jpg" alt="Team in matching blue and white jerseys" loading="lazy" decoding="async" class="size-full object-cover grayscale-40 transition duration-500 hover:grayscale-0"></figure>
-        <figure data-rv-item class="overflow-hidden max-md:col-span-2"><img src="img/cl-kid.jpg" alt="Young boy in a Titans United jersey set" loading="lazy" decoding="async" class="size-full object-cover object-top grayscale-40 transition duration-500 hover:grayscale-0"></figure>
-        <figure data-rv-item class="col-span-2 overflow-hidden"><img src="img/cl-titans.jpg" alt="Titans United team on a basketball court" loading="lazy" decoding="async" class="size-full object-cover grayscale-40 transition duration-500 hover:grayscale-0"></figure>
-        <figure data-rv-item class="overflow-hidden max-md:col-span-2"><img src="img/cl-girls.jpg" alt="Students in black and white jerseys" loading="lazy" decoding="async" class="size-full object-cover grayscale-40 transition duration-500 hover:grayscale-0"></figure>
+      <!-- Photos are loaded from data/photos.json (edit them in Pages CMS) -->
+      <div id="photos-grid" class="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4"></div>
+      <div class="mt-10 flex justify-center">
+        <button type="button" id="photos-more" class="btn cursor-pointer" hidden><span data-i18n="ph.more">Show more photos</span></button>
       </div>
     </div>
   </section>
@@ -79,6 +76,12 @@
     </div>
   </a>
 </main>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button type="button" id="lb-close" aria-label="Close" class="absolute top-2 right-2 size-11.5 cursor-pointer bg-mint text-2xl text-[#04110e]">×</button>
+  <img id="lb-img" alt="" class="mx-auto max-h-[78vh] w-auto">
+  <p id="lb-cap" class="mt-3.5 text-center font-display text-[.9rem] font-bold uppercase tracking-[.2em]"></p>
+</dialog>
 
 <script src="js/data.js"></script>
 <script src="js/layout.js"></script>

@@ -59,3 +59,18 @@ content:
       - name: photo
         label: Photo (optional, square works best; initials show if empty)
         type: image
+
+  - name: photos
+    label: Team photos (Reviews page)
+    type: file
+    path: data/photos.json
+    format: json
+    list: true
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: caption
+        label: Team or group name
+        type: string

@@ -231,6 +231,24 @@
     }).catch(() => { document.getElementById("staff").hidden = true; });
   }
 
+  /* ---------- Reviews page team photos (from data/photos.json) ---------- */
+  const photos = { all: [], shown: 12 };
+  function renderPhotos() {
+    const grid = document.getElementById("photos-grid"); if (!grid || !photos.all.length) return;
+    const e = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const s = p => e(String(p || "").replace(/^\/+/, ""));
+    grid.innerHTML = photos.all.slice(0, photos.shown).map(p => `<button type="button" data-zoom data-src="${s(p.image)}" data-cap="${e(p.caption)}" class="group relative aspect-square cursor-zoom-in overflow-hidden bg-ink-2">
+      <img src="${s(p.image)}" alt="${e(p.caption)} wearing Sublimo" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-[1.04]">
+      <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/85 to-transparent px-3 pt-8 pb-2.5 text-left font-display text-[.72rem] font-bold uppercase tracking-[.16em] md:text-[.78rem]">${e(p.caption)}</span></button>`).join("");
+    document.getElementById("photos-more").hidden = photos.all.length <= photos.shown;
+  }
+  if (document.getElementById("photos-grid")) {
+    fetch("data/photos.json", { cache: "no-cache" }).then(r => r.json()).then(list => {
+      photos.all = Array.isArray(list) ? list.filter(p => p && p.image) : []; renderPhotos();
+    }).catch(() => {});
+    document.getElementById("photos-more").addEventListener("click", () => { photos.shown += 12; renderPhotos(); });
+  }
+
   function applyLang(l) {
     lang = l; document.documentElement.lang = l === "tl" ? "tl" : "en";
     $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
