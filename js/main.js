@@ -511,12 +511,17 @@
   if (trust && !reduce) {
     const logos = $$("li", trust); let i = 0, vis = false;
     const per = () => matchMedia("(min-width: 640px)").matches ? 5 : 2;
-    const show = () => { const n = per(); trust.style.setProperty("--per", n);
-      logos.forEach((li, k) => { const on = k >= i && k < i + n; li.classList.toggle("on", on); li.style.gridColumn = ((k % n) + 1); li.setAttribute("aria-hidden", on ? "false" : "true"); }); };
+    // The grid has two narrow columns per logo, so a shorter last set (say 4 of 5) can sit centered.
+    // Logos that are fading out keep their place until they are gone.
+    const show = () => { const n = per(), c = Math.min(n, logos.length - i); trust.style.setProperty("--per", n * 2);
+      logos.forEach((li, k) => { const on = k >= i && k < i + n;
+        if (on) li.style.gridColumn = `${2 * (k - i) + 1 + (n - c)} / span 2`;
+        li.classList.toggle("on", on); li.setAttribute("aria-hidden", on ? "false" : "true"); }); };
     trust.classList.add("rotating"); show();
     new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(trust);
     addEventListener("resize", () => { i = 0; show(); });
-    setInterval(() => { if (!vis || document.hidden) return; const n = per(); i = i + n >= logos.length ? 0 : i + n; show(); }, 2600);
+    const tick = () => { if (vis && !document.hidden) { const n = per(); i = i + n >= logos.length ? 0 : i + n; show(); } setTimeout(tick, per() === 2 ? 2000 : 2600); };
+    setTimeout(tick, per() === 2 ? 2000 : 2600);   // phones change every 2 seconds, bigger screens every 2.6
   }
 
   if (hooks.length) { const loop = () => { hooks.forEach(f => f()); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }

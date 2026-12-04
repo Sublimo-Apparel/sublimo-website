@@ -89,7 +89,7 @@
   .trust-grid img { @apply block size-full rounded-full; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
   .trust-grid figcaption, .trust-grid .nm { display: none; }
   /* rotating mode (set by main.js): all logos share one row of cells and fade in and out in sets */
-  .trust-grid.rotating { grid-template-columns: repeat(var(--per, 2), minmax(0, 1fr)); max-width: 900px; gap: 16px; }
+  .trust-grid.rotating { grid-template-columns: repeat(var(--per, 4), minmax(0, 1fr)); max-width: 900px; gap: 16px 8px; }
   .trust-grid.rotating li { grid-row: 1; aspect-ratio: auto; display: grid; justify-items: center; align-content: start; gap: 12px; opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
   .trust-grid.rotating li.on { opacity: 1; visibility: visible; transition: opacity .6s .25s, visibility 0s; }
   .trust-grid.rotating img { width: clamp(108px, 30vw, 128px); height: auto; aspect-ratio: 1; }
