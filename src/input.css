@@ -301,18 +301,23 @@
   .polaroid .pin::after { content: ""; position: absolute; left: 50%; top: 18px; width: 2px; height: 8px; margin-left: -1px; background: linear-gradient(#9aa, #556); border-radius: 1px; }
 
   /* Sliding photo strips (Home). Desktop: one CSS animation, pauses on hover.
-     Phones/tablets (no hover): a swipeable row that js/main.js moves one photo at a time.
-     iPhone Safari can't draw one huge animated strip and shows it black, so it is never animated there. */
+     Phones/tablets (no hover): js/main.js moves each photo by itself, because iPhone Safari
+     can't draw one huge animated strip and shows it black. */
   .teams-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
   .teams-track { display: flex; gap: 10px; width: max-content; animation: teams 160s linear infinite; }
   .teams-track-rev { animation-name: teams-rev; animation-duration: 120s; }
   .teams-strip:hover .teams-track, .teams-strip:focus-within .teams-track { animation-play-state: paused; }
   @media (hover: none) {
-    .teams-strip { overflow-x: auto; overflow-y: hidden; mask-image: none; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
-    .teams-strip::-webkit-scrollbar { display: none; }
-    .teams-track { animation: none; padding-inline: 16px; }
-    .teams-track > [aria-hidden="true"] { display: none; }   /* the loop copies are only needed for the desktop animation */
-    .teams-track > * { scroll-snap-align: center; }
+    /* Phones: main.js adds .conveyor and moves each photo by itself (see the note in main.js) */
+    .teams-strip.conveyor { position: relative; overflow: hidden; mask-image: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .teams-strip.conveyor img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+    .teams-strip.conveyor .teams-track { display: block; position: relative; width: auto; animation: none; }
+    .teams-strip.conveyor .teams-track > * { position: absolute !important; top: 0; left: 0; will-change: transform; }   /* !important: the cards also carry the "relative" utility */
+    .teams-strip.conveyor .teams-track > [aria-hidden="true"] { display: none; }
+    /* Without the script: a row to swipe through */
+    .teams-strip:not(.conveyor) { overflow-x: auto; overflow-y: hidden; mask-image: none; scrollbar-width: none; scroll-snap-type: x mandatory; }
+    .teams-strip:not(.conveyor) .teams-track { animation: none; padding-inline: 16px; }
+    .teams-strip:not(.conveyor) .teams-track > [aria-hidden="true"] { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .teams-strip { overflow-x: auto; scroll-snap-type: x mandatory; mask-image: none; }

@@ -472,37 +472,49 @@
     });
   }
 
-  // Photo strips on touch screens: a swipeable row that moves one photo at a time (see CSS note).
-  // Scrolling it a little every frame made iPhone Safari leave black gaps, so it steps every 2 seconds instead.
-  // Like on computers, the first strip moves right to left and the second left to right.
+  // Photo strips on touch screens: a smooth, endless row, like on computers.
+  // iPhone Safari turns one very wide moving strip black, so here every photo moves on its own
+  // (a small layer each) and only the photos on screen are drawn. Swipe to move it by hand; tap opens the photo.
   if (matchMedia("(hover: none)").matches && !reduce) {
-    $$(".teams-strip").forEach((strip, n) => {
-      const cards = $$(".teams-track > :not([aria-hidden])", strip); if (cards.length < 2) return;
-      const rev = strip.querySelector(".teams-track-rev") !== null;
-      let vis = false, holdUntil = 0, started = false;
-      new IntersectionObserver(es => {
-        vis = es[0].isIntersecting;
-        if (vis && rev && !started) { strip.scrollLeft = strip.scrollWidth; }   // reverse strip starts at the far end
-        if (vis) started = true;
-      }, { threshold: .3 }).observe(strip);
-      const hold = ms => { holdUntil = Date.now() + ms; };
-      strip.addEventListener("touchstart", () => hold(1e9), { passive: true });
-      strip.addEventListener("touchend", () => hold(4000), { passive: true });
-      strip.addEventListener("click", () => hold(8000));
-      const centerOf = el => { const s = strip.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.left - s.left + strip.scrollLeft + r.width / 2; };
-      setInterval(() => {
-        if (!vis || document.hidden || Date.now() < holdUntil) return;
-        const mid = strip.scrollLeft + strip.clientWidth / 2, max = strip.scrollWidth - strip.clientWidth;
-        let target;
-        if (!rev) {
-          const next = cards.find(c => centerOf(c) > mid + 8);
-          target = !next || strip.scrollLeft >= max - 4 ? 0 : centerOf(next) - strip.clientWidth / 2;
-        } else {
-          const prev = cards.filter(c => centerOf(c) < mid - 8).pop();
-          target = !prev || strip.scrollLeft <= 4 ? max : centerOf(prev) - strip.clientWidth / 2;
-        }
-        strip.scrollTo({ left: target, behavior: "smooth" });
-      }, n ? 2000 : 2200);   // the two strips step at slightly different times
+    $$(".teams-strip").forEach(strip => {
+      const track = strip.querySelector(".teams-track");
+      const cards = $$(".teams-track > :not([aria-hidden])", strip); if (cards.length < 3) return;
+      const dir = track.classList.contains("teams-track-rev") ? -1 : 1;   // 1: moves right to left, -1: left to right
+      const secs = dir > 0 ? 160 : 120, GAP = 10;
+      strip.classList.add("conveyor");
+      let w = [], base = [], total = 0, wmax = 0, off = 0, run = false, last = 0, holdUntil = 0, drag = null, moved = false;
+      const measure = () => {
+        w = cards.map(c => c.getBoundingClientRect().width); base = []; total = 0;
+        w.forEach(x => { base.push(total); total += x + GAP; }); wmax = Math.max(...w);
+        track.style.height = Math.max(...cards.map(c => c.getBoundingClientRect().height)) + "px";
+      };
+      const place = () => {
+        const sw = strip.clientWidth;
+        cards.forEach((c, i) => {
+          const x = ((base[i] - off + wmax) % total + total) % total - wmax, on = x < sw && x + w[i] > 0;
+          if (on) { c.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; c.style.visibility = ""; }
+          else if (!c.style.visibility) c.style.visibility = "hidden";
+          if (x < sw * 2) { const im = c.querySelector("img"); if (im && im.loading === "lazy") im.loading = "eager"; }   // load photos before they arrive
+        });
+      };
+      const frame = t => {
+        if (!run) return;
+        const dt = Math.min(64, t - (last || t)); last = t;
+        if (!drag && Date.now() > holdUntil && !document.hidden) off += dir * total / secs * dt / 1000;
+        place(); requestAnimationFrame(frame);
+      };
+      measure(); off = dir > 0 ? 0 : total / 2; place();
+      // Keep it moving while it is on screen or close to it, so it is already moving when you scroll to it
+      new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!on) run = false; },
+        { rootMargin: "100% 0px" }).observe(strip);
+      addEventListener("resize", () => { measure(); place(); });
+      // Swipe: follow the finger sideways; up and down still scrolls the page
+      strip.addEventListener("dragstart", e => e.preventDefault());   // a dragged photo would cancel the swipe
+      strip.addEventListener("pointerdown", e => { drag = { x: e.clientX, off }; moved = false; });
+      strip.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true; off = drag.off - dx; place(); });
+      const end = () => { if (drag) { drag = null; holdUntil = Date.now() + 1200; } };
+      strip.addEventListener("pointerup", end); strip.addEventListener("pointercancel", end); strip.addEventListener("pointerleave", end);
+      strip.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } else holdUntil = Date.now() + 8000; }, true);
     });
   }
 
