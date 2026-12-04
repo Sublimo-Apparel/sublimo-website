@@ -148,16 +148,31 @@
     const qty = [...all.toLowerCase().matchAll(/\b(\d{1,4})\s*(pcs?|pieces?|piraso|sets?|shirts?|jerseys?|polos?|singlets?|warmers?)\b/g)].pop();
     const sizes = [...new Set((all.match(/\b([2-6]\s?xl|xxx?l)\b/gi) || []).map(z => z.toUpperCase().replace(/\s/g, "")))];
     const topics = [...new Set(mine.map(t => intentOf(norm(t))).filter(a => a && TOPIC[a.id]).map(a => TOPIC[a.id][tl ? 1 : 0]))];
-    const qs = [...new Set(mine)].filter(t => !["hi", "thanks", "human", "order"].includes(intentOf(norm(t))?.id)).slice(-6)
-      .map((t, i) => `${i + 1}. ${t.length > 140 ? t.slice(0, 137) + "..." : t}`);
+    // Each question with the assistant's answer under it, so the team can check that the answer was right
+    const seen = new Set(), pairs = [];
+    history.forEach((m, j) => {
+      const q = m.from === "me" && m.text.trim();
+      if (!q || seen.has(q) || ["hi", "thanks", "human", "order"].includes(intentOf(norm(q))?.id)) return;
+      seen.add(q); const a = history[j + 1]; pairs.push({ q, a: a && a.from === "bot" ? a.text : "" });
+    });
+    const qs = pairs.slice(-6);
     const want = [items.join(", "), qty ? qty[1] + " pcs" : "", sizes.length ? (tl ? "size " : "sizes ") + sizes.join(", ") : ""].filter(Boolean).join(" · ");
     // Nothing asked yet (or only "talk to a person"): just a friendly opener, so the chat doesn't start empty
     if (!want && !topics.length && !qs.length) return { text: opener, tl, empty: true };
     const lines = [tl ? "Hi Sublimo! Galing ako sa website ninyo." : "Hi Sublimo! I'm coming from your website."];
     if (want) lines.push((tl ? "Interesado sa: " : "Interested in: ") + want);
     if (topics.length) lines.push((tl ? "Tinanong: " : "Asked about: ") + topics.join(", "));
-    if (qs.length) lines.push("", tl ? "Mga tanong ko:" : "My questions:", ...qs);
-    return { text: lines.join("\n").slice(0, 1200), tl };
+    const head = lines.slice();
+    // Messenger only takes a link up to about 2,000 characters, so answers are shortened to fit (newest questions are kept)
+    const cut = (t, n) => { t = t.replace(/:\s*\n+\s*•?\s*/g, ": ").replace(/\s*\n+\s*•?\s*/g, " · ").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).trim() + "…" : t; };
+    const build = (list, n) => head.concat(list.length ? ["", tl ? "Mga tanong ko at sagot ng assistant:" : "My questions and the assistant's answers:"] : [],
+      ...list.map((p, i) => [`${i + 1}. ${cut(p.q, 140)}`].concat(p.a ? [`   ↳ Assistant: ${cut(p.a, n)}`] : []))).join("\n");
+    let list = qs, n = 220, text = build(list, n);
+    while (encodeURIComponent(text).length > 1900) {
+      if (n > 90) n -= 40; else if (list.length > 1) list = list.slice(1); else break;
+      text = build(list, n);
+    }
+    return { text, tl, head, pairs };
   }
 
   function answer(raw) {
@@ -203,6 +218,16 @@
         <button class="sbot-send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg></button>
       </form>
       <p class="sbot-foot"></p>
+      <div class="sbot-sum" hidden>
+        <div class="sbot-sum-head"><p class="sbot-sum-title"></p><button type="button" class="sbot-x sbot-sum-x" aria-label="Back to chat">×</button></div>
+        <p class="sbot-sum-note"></p>
+        <div class="sbot-sum-body"></div>
+        <div class="sbot-sum-actions">
+          <button type="button" class="sbot-link" data-sum="img"></button>
+          <button type="button" class="sbot-link" data-sum="copy"></button>
+          <a class="sbot-link is-primary" data-sum="go" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
     </section>`;
   document.body.appendChild(ui);
 
@@ -277,17 +302,93 @@
     setTimeout(() => { a.href = MSGR; }, 1000);
   }, true);
 
+  /* ---------- "Summary of your conversation" ----------
+     Tapping Messenger inside the chat first shows the whole conversation, which the customer can save as an
+     image or copy, and send to our team so they can check what the assistant said. */
+  const sum = $(".sbot-sum");
+  const fullText = (r, tl) => [(tl ? "BUOD NG USAPAN SA SUBLIMO ASSISTANT" : "SUBLIMO ASSISTANT CONVERSATION SUMMARY"), ...r.head.slice(1), ""]
+    .concat(...r.pairs.map((p, i) => [`${i + 1}. ${p.q}`, p.a ? (tl ? "Sagot ng assistant: " : "Assistant: ") + p.a : "", ""])).filter((l, i, a) => l || a[i - 1]).join("\n").trim();
+
+  function openSummary(href) {
+    const r = summary(), tl = r.tl;
+    $(".sbot-sum-title").textContent = tl ? "Buod ng inyong usapan" : "Summary of your conversation";
+    $(".sbot-sum-note").textContent = tl
+      ? "I-save o i-copy ito at ipadala sa aming team sa Messenger, para makita nila ang mga tanong ninyo at ang sagot ng assistant."
+      : "Save or copy this and send it to our team on Messenger, so they can see your questions and what the assistant told you.";
+    $(".sbot-sum-body").innerHTML = (r.head.length > 1 ? `<p class="sbot-sum-meta">${r.head.slice(1).map(esc).join("<br>")}</p>` : "") +
+      r.pairs.map((p, i) => `<div class="sbot-sum-q"><b>${i + 1}. ${esc(p.q)}</b>${p.a ? `<p>${esc(p.a).replace(/\n/g, "<br>")}</p>` : ""}</div>`).join("");
+    $('[data-sum="img"]').textContent = tl ? "I-save bilang larawan" : "Save as image";
+    $('[data-sum="copy"]').textContent = tl ? "I-copy" : "Copy text";
+    const go = $('[data-sum="go"]'); go.textContent = tl ? "Buksan ang Messenger" : "Open Messenger"; go.href = href;
+    sum.dataset.tl = tl ? "1" : ""; sum.hidden = false; $(".sbot-sum-x").focus();
+  }
+  const closeSummary = () => { sum.hidden = true; };
+
+  // Draw the summary as a picture (no extra libraries): dark card, mint accents, wrapped text
+  function summaryImage() {
+    const r = summary(), tl = !!sum.dataset.tl, W = 1080, P = 72, F = '"Barlow", "Helvetica Neue", Arial, sans-serif';
+    const cv = document.createElement("canvas"), g = cv.getContext("2d");
+    const wrap = (t, font, max) => { g.font = font; const out = [];
+      String(t).split("\n").forEach(par => { let line = ""; par.split(" ").forEach(w => { const test = line ? line + " " + w : w;
+        if (g.measureText(test).width > max && line) { out.push(line); line = w; } else line = test; }); out.push(line); }); return out; };
+    const blocks = [];
+    r.head.slice(1).forEach(h => blocks.push({ lines: wrap(h, `500 30px ${F}`, W - 2 * P), font: `500 30px ${F}`, color: "#bfc4c2", lh: 42 }));
+    if (blocks.length) blocks.push({ gap: 26 });
+    r.pairs.forEach((p, i) => {
+      blocks.push({ lines: wrap(`${i + 1}. ${p.q}`, `700 34px ${F}`, W - 2 * P), font: `700 34px ${F}`, color: "#5CFFDD", lh: 46 });
+      if (p.a) blocks.push({ lines: wrap(p.a, `400 29px ${F}`, W - 2 * P - 28), font: `400 29px ${F}`, color: "#f2f3f1", lh: 41, indent: 28, bar: true });
+      blocks.push({ gap: 30 });
+    });
+    const top = 250, H = top + blocks.reduce((h, b) => h + (b.gap || b.lines.length * b.lh + 6), 0) + 130;
+    cv.width = W; cv.height = H;
+    g.fillStyle = "#080908"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#5CFFDD"; g.fillRect(0, 0, W, 12);
+    g.fillStyle = "#f2f3f1"; g.font = `800 64px ${F}`; g.fillText("SUBLIMO", P, 116);
+    g.fillStyle = "#8b918f"; g.font = `600 28px ${F}`; g.fillText((tl ? "BUOD NG USAPAN SA ASSISTANT" : "ASSISTANT CONVERSATION SUMMARY"), P, 164);
+    g.fillText(new Date().toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" }), P, 204);
+    g.fillStyle = "#1d211f"; g.fillRect(P, 226, W - 2 * P, 2);
+    let y = top + 30;
+    blocks.forEach(b => { if (b.gap) { y += b.gap; return; }
+      if (b.bar) { g.fillStyle = "#2a2f2d"; g.fillRect(P, y - 30, 4, b.lines.length * b.lh); }
+      g.font = b.font; g.fillStyle = b.color; b.lines.forEach(l => { g.fillText(l, P + (b.indent || 0), y); y += b.lh; }); y += 6; });
+    g.fillStyle = "#1d211f"; g.fillRect(P, H - 96, W - 2 * P, 2);
+    g.fillStyle = "#8b918f"; g.font = `600 26px ${F}`; g.fillText("m.me/sublimoph  ·  Tabaco City, Albay", P, H - 50);
+    return new Promise(res => cv.toBlob(res, "image/png"));
+  }
+
+  sum.addEventListener("click", async e => {
+    const b = e.target.closest("[data-sum], .sbot-sum-x"); if (!b) return;
+    const tl = !!sum.dataset.tl, r = summary();
+    if (b.classList.contains("sbot-sum-x")) return closeSummary();
+    if (b.dataset.sum === "copy") {
+      try { await navigator.clipboard.writeText(fullText(r, tl)); b.textContent = tl ? "Na-copy na ✓" : "Copied ✓"; } catch (err) { b.textContent = tl ? "Hindi ma-copy" : "Couldn't copy"; }
+      return;
+    }
+    if (b.dataset.sum === "img") {
+      const blob = await summaryImage(); if (!blob) return;
+      const file = new File([blob], "sublimo-chat-summary.png", { type: "image/png" });
+      // Phones: open the share menu (Save Image, or send straight to Messenger). Computers: download the picture.
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (err) {} return; }
+      const url = URL.createObjectURL(blob), dl = document.createElement("a");
+      dl.href = url; dl.download = file.name; document.body.appendChild(dl); dl.click(); dl.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      b.textContent = tl ? "Na-save ✓" : "Saved ✓";
+      return;
+    }
+    if (b.dataset.sum === "go") {
+      try { navigator.clipboard && navigator.clipboard.writeText(fullText(r, tl)).catch(() => {}); } catch (err) {}   // full text ready to paste, too
+      closeSummary();
+      setTimeout(() => { history.push({ from: "bot", text: tl
+        ? "Nailagay ko na ang mga tanong mo sa Messenger. I-tap lang ang Send. Puwede mo ring ipadala ang larawan ng buod para makita ng aming team ang buong usapan."
+        : "I've put your questions in the Messenger message box. Just tap Send. You can also send the summary image so our team sees the whole conversation." }); save(); render(); }, 300);
+    }
+  });
+
   log.addEventListener("click", e => {
     const a = e.target.closest("a.sbot-link"); if (!a) return;
     if (a.href.startsWith(MSGR)) {
-      const { text, tl, empty } = summary();
+      const { text, empty } = summary();
       a.href = MSGR + "?text=" + encodeURIComponent(text);
-      if (!empty) {
-        try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (err) {}   // backup in case the app drops the text
-        setTimeout(() => { history.push({ from: "bot", text: tl
-          ? "Nailagay ko na ang mga tanong mo sa Messenger. I-tap lang ang Send. (Kung walang lumabas, naka-copy din ito, i-paste lang.)"
-          : "I've put your questions in the Messenger message box. Just tap Send. (If it shows up empty, it's also copied, so just paste it.)" }); save(); render(); }, 300);
-      }
+      if (!empty) { e.preventDefault(); openSummary(a.href); return; }   // show the summary first
     }
     if (!a.target) open(false);
   });

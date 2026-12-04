@@ -515,7 +515,7 @@
     // Logos that are fading out keep their place until they are gone.
     const show = () => { const n = per(), c = Math.min(n, logos.length - i); trust.style.setProperty("--per", n * 2);
       logos.forEach((li, k) => { const on = k >= i && k < i + n;
-        if (on) li.style.gridColumn = `${2 * (k - i) + 1 + (n - c)} / span 2`;
+        if (on || !li.style.gridColumn) li.style.gridColumn = on ? `${2 * (k - i) + 1 + (n - c)} / span 2` : "1 / span 2";   // hidden logos must not add extra columns
         li.classList.toggle("on", on); li.setAttribute("aria-hidden", on ? "false" : "true"); }); };
     trust.classList.add("rotating"); show();
     new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(trust);
