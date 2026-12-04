@@ -472,32 +472,26 @@
     });
   }
 
-  // Photo strips on touch screens: a normal swipeable row that scrolls itself slowly (see CSS note)
+  // Photo strips on touch screens: a swipeable row that moves one photo at a time (see CSS note).
+  // Scrolling it a little every frame made iPhone Safari leave black gaps, so it only moves every few seconds.
   if (matchMedia("(hover: none)").matches && !reduce) {
-    $$(".teams-strip").forEach(strip => {
-      const track = $(".teams-track", strip); if (!track) return;
-      const rev = track.classList.contains("teams-track-rev"), speed = rev ? 34 : 28;   // pixels per second
-      let pos = 0, last = 0, holdUntil = 0, vis = false, ready = false;
-      new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(strip);
+    $$(".teams-strip").forEach((strip, n) => {
+      const cards = $$(".teams-track > :not([aria-hidden])", strip); if (cards.length < 2) return;
+      let vis = false, holdUntil = 0;
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .4 }).observe(strip);
       const hold = ms => { holdUntil = Date.now() + ms; };
       strip.addEventListener("touchstart", () => hold(1e9), { passive: true });
-      strip.addEventListener("touchend", () => hold(2500), { passive: true });
-      strip.addEventListener("click", () => hold(4000));
-      const step = t => {
-        const dt = last ? Math.min(t - last, 100) : 0; last = t;
-        const half = track.scrollWidth / 2;
-        if (half > strip.clientWidth) {
-          if (!ready) { pos = rev ? half : 0; strip.scrollLeft = pos; ready = true; }
-          if (vis && !document.hidden && Date.now() > holdUntil) {
-            if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;   // the visitor swiped: carry on from there
-            pos += (rev ? -1 : 1) * speed * dt / 1000;
-            if (pos >= half) pos -= half; else if (pos <= 0) pos += half;
-            strip.scrollLeft = pos;
-          } else pos = strip.scrollLeft;
-        }
-        requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+      strip.addEventListener("touchend", () => hold(5000), { passive: true });
+      strip.addEventListener("click", () => hold(8000));
+      const centerOf = el => { const s = strip.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.left - s.left + strip.scrollLeft + r.width / 2; };
+      setInterval(() => {
+        if (!vis || document.hidden || Date.now() < holdUntil) return;
+        const mid = strip.scrollLeft + strip.clientWidth / 2;
+        const next = cards.find(c => centerOf(c) > mid + 8);
+        const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+        const target = !next || atEnd ? 0 : centerOf(next) - strip.clientWidth / 2;
+        strip.scrollTo({ left: target, behavior: "smooth" });
+      }, n ? 3000 : 3600);   // the two strips step at slightly different times
     });
   }
 

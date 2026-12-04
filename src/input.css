@@ -83,6 +83,12 @@
   /* Stats */
   .stat b { @apply block font-display font-extrabold leading-[.9] tabular-nums; font-size: clamp(3.2rem, 7vw, 6rem); }
   .stat b em { @apply not-italic text-mint; }
+  .trust-label { @apply mb-7 text-center font-display text-[.8rem] font-semibold uppercase leading-snug tracking-[.2em] text-muted; }
+  .trust-grid { @apply mx-auto grid max-w-[1000px] grid-cols-5 sm:grid-cols-10; gap: clamp(12px, 2.2vw, 22px); }
+  .trust-grid li { aspect-ratio: 1; }
+  .trust-grid img { @apply block size-full rounded-full; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); filter: grayscale(1); opacity: .6; transition: filter .3s, opacity .3s, transform .3s; }
+  .trust-grid li:hover img { filter: none; opacity: 1; transform: scale(1.08); }
+  @media (hover: none) { .trust-grid img { filter: none; opacity: .95; } }
   .stat span { @apply mt-2.5 block font-display text-[.8rem] font-semibold uppercase leading-snug tracking-[.2em] text-muted; }
 
   /* Header + nav */
@@ -277,16 +283,18 @@
   .polaroid .pin::after { content: ""; position: absolute; left: 50%; top: 18px; width: 2px; height: 8px; margin-left: -1px; background: linear-gradient(#9aa, #556); border-radius: 1px; }
 
   /* Sliding photo strips (Home). Desktop: one CSS animation, pauses on hover.
-     Phones/tablets (no hover): a normal swipeable row that js/main.js scrolls slowly.
+     Phones/tablets (no hover): a swipeable row that js/main.js moves one photo at a time.
      iPhone Safari can't draw one huge animated strip and shows it black, so it is never animated there. */
   .teams-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
   .teams-track { display: flex; gap: 10px; width: max-content; animation: teams 160s linear infinite; }
   .teams-track-rev { animation-name: teams-rev; animation-duration: 120s; }
   .teams-strip:hover .teams-track, .teams-strip:focus-within .teams-track { animation-play-state: paused; }
   @media (hover: none) {
-    .teams-strip { overflow-x: auto; overflow-y: hidden; mask-image: none; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .teams-strip { overflow-x: auto; overflow-y: hidden; mask-image: none; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
     .teams-strip::-webkit-scrollbar { display: none; }
-    .teams-track { animation: none; }
+    .teams-track { animation: none; padding-inline: 16px; }
+    .teams-track > [aria-hidden="true"] { display: none; }   /* the loop copies are only needed for the desktop animation */
+    .teams-track > * { scroll-snap-align: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     .teams-strip { overflow-x: auto; scroll-snap-type: x mandatory; mask-image: none; }

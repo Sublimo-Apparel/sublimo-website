@@ -63,7 +63,7 @@ window.SUBLIMO = {
     "hero.t1":"I-design.","hero.t2":"I-print.","hero.t3":"Isuot.","hero.where":"Custom sublimation · Tabaco City",
     "intro.label":"Full-sublimation apparel · Tabaco City","intro.t1":"Gawa para","intro.t2":"sa team mo.",
     "intro.lede":"Kami ang <strong>Sublimo</strong>. Nagde-design at nagpi-print kami ng custom na jersey, team uniform, polo shirt at t-shirt, buong-buo ang print, at hindi kumukupas ang kulay kahit ilang laba. Ini-print, ginugupit at tinatahi sa aming shop, at ipinapadala kahit saan sa Pilipinas.",
-    "stat.teams":"Teams na ang nagtiwala","stat.fabrics":"Klase ng tela","stat.days":"Araw, standard","stat.rush":"Araw, rush",
+    "stat.teams":"Teams na ang nagtiwala","stat.fabrics":"Klase ng tela","stat.days":"Araw, standard","stat.rush":"Araw, rush","trust.label":"Pinagkakatiwalaan ng","trust.sub":"mga paaralan, opisina at teams sa Bicol at iba pa",
     "ex.label":"Silipin","ex.t1":"Silipin ang","ex.t2":"aming shop.",
     "ex.work.d":"Anim na bagong order at ang aming layout studio.","ex.prod.d":"Presyo, tela at mga design na puwedeng i-order.","ex.about.d":"Ang aming kuwento, crew at podcast.","ex.order.d":"3 hakbang, bayad at size chart.","ex.rev.d":"Ano ang sabi ng 500+ teams.",
     "next":"Susunod",
