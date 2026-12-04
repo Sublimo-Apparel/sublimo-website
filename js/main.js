@@ -473,26 +473,50 @@
   }
 
   // Photo strips on touch screens: a swipeable row that moves one photo at a time (see CSS note).
-  // Scrolling it a little every frame made iPhone Safari leave black gaps, so it only moves every few seconds.
+  // Scrolling it a little every frame made iPhone Safari leave black gaps, so it steps every 2 seconds instead.
+  // Like on computers, the first strip moves right to left and the second left to right.
   if (matchMedia("(hover: none)").matches && !reduce) {
     $$(".teams-strip").forEach((strip, n) => {
       const cards = $$(".teams-track > :not([aria-hidden])", strip); if (cards.length < 2) return;
-      let vis = false, holdUntil = 0;
-      new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .4 }).observe(strip);
+      const rev = strip.querySelector(".teams-track-rev") !== null;
+      let vis = false, holdUntil = 0, started = false;
+      new IntersectionObserver(es => {
+        vis = es[0].isIntersecting;
+        if (vis && rev && !started) { strip.scrollLeft = strip.scrollWidth; }   // reverse strip starts at the far end
+        if (vis) started = true;
+      }, { threshold: .3 }).observe(strip);
       const hold = ms => { holdUntil = Date.now() + ms; };
       strip.addEventListener("touchstart", () => hold(1e9), { passive: true });
-      strip.addEventListener("touchend", () => hold(5000), { passive: true });
+      strip.addEventListener("touchend", () => hold(4000), { passive: true });
       strip.addEventListener("click", () => hold(8000));
       const centerOf = el => { const s = strip.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.left - s.left + strip.scrollLeft + r.width / 2; };
       setInterval(() => {
         if (!vis || document.hidden || Date.now() < holdUntil) return;
-        const mid = strip.scrollLeft + strip.clientWidth / 2;
-        const next = cards.find(c => centerOf(c) > mid + 8);
-        const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
-        const target = !next || atEnd ? 0 : centerOf(next) - strip.clientWidth / 2;
+        const mid = strip.scrollLeft + strip.clientWidth / 2, max = strip.scrollWidth - strip.clientWidth;
+        let target;
+        if (!rev) {
+          const next = cards.find(c => centerOf(c) > mid + 8);
+          target = !next || strip.scrollLeft >= max - 4 ? 0 : centerOf(next) - strip.clientWidth / 2;
+        } else {
+          const prev = cards.filter(c => centerOf(c) < mid - 8).pop();
+          target = !prev || strip.scrollLeft <= 4 ? max : centerOf(prev) - strip.clientWidth / 2;
+        }
         strip.scrollTo({ left: target, behavior: "smooth" });
-      }, n ? 3000 : 3600);   // the two strips step at slightly different times
+      }, n ? 2000 : 2200);   // the two strips step at slightly different times
     });
+  }
+
+  // "Trusted by" logos: show a few at a time (2 on phones, 5 on bigger screens) and fade to the next set.
+  const trust = $(".trust-grid");
+  if (trust && !reduce) {
+    const logos = $$("li", trust); let i = 0, vis = false;
+    const per = () => matchMedia("(min-width: 640px)").matches ? 5 : 2;
+    const show = () => { const n = per(); trust.style.setProperty("--per", n);
+      logos.forEach((li, k) => { const on = k >= i && k < i + n; li.classList.toggle("on", on); li.style.gridColumn = ((k % n) + 1); li.setAttribute("aria-hidden", on ? "false" : "true"); }); };
+    trust.classList.add("rotating"); show();
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(trust);
+    addEventListener("resize", () => { i = 0; show(); });
+    setInterval(() => { if (!vis || document.hidden) return; const n = per(); i = i + n >= logos.length ? 0 : i + n; show(); }, 2600);
   }
 
   if (hooks.length) { const loop = () => { hooks.forEach(f => f()); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }

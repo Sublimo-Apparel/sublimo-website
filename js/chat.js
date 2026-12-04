@@ -125,13 +125,44 @@
   const TL_WORDS = /\b(po|magkano|ba|ang|ng|mga|paano|saan|ilan|pwede|puwede|kayo|ninyo|niyo|salamat|opo|gaano|kailan|meron|may|gusto|wala|sana|naman|lang)\b/i;
   const siteTL = () => document.querySelector('[data-lang="tl"]')?.getAttribute("aria-pressed") === "true";
 
-  function answer(raw) {
-    const q = norm(raw), tl = siteTL() || TL_WORDS.test(raw);
+  function intentOf(q) {
     let best = null, score = 0;
     for (const a of ANSWERS) {
       const s = a.k.reduce((n, w) => n + (has(q, w) ? (w.includes(" ") ? 2 : 1) : 0), 0);
       if (s > score) { best = a; score = s; }
     }
+    return best;
+  }
+
+  /* ---------- Summary for Messenger ----------
+     When someone taps a Messenger button in the chat, their questions so far are put into the
+     Messenger message box (m.me ?text=), so our team sees them. The customer only taps Send. */
+  const TOPIC = { price: ["price", "presyo"], time: ["how long it takes", "tagal ng order"], pay: ["payment", "bayad"], ship: ["delivery", "delivery"],
+    layout: ["layout", "layout"], min: ["small order", "kaunting order"], size: ["sizes", "sizes"], fabric: ["fabric", "tela"], names: ["names and numbers", "pangalan at numero"] };
+  function summary() {
+    const mine = history.filter(m => m.from === "me").map(m => m.text.trim()).filter(Boolean);
+    const tl = siteTL() || TL_WORDS.test(mine.join(" "));
+    const opener = tl ? "Hi Sublimo! Galing ako sa website ninyo at gusto ko sanang magtanong tungkol sa order." : "Hi Sublimo! I'm coming from your website and I'd like to ask about an order.";
+    const all = mine.join(" \n ");
+    const items = PRICES.filter(i => i.k.some(w => has(norm(all), w))).map(i => i.en.replace(/ \(.*\)/, ""));
+    const qty = [...all.toLowerCase().matchAll(/\b(\d{1,4})\s*(pcs?|pieces?|piraso|sets?|shirts?|jerseys?|polos?|singlets?|warmers?)\b/g)].pop();
+    const sizes = [...new Set((all.match(/\b([2-6]\s?xl|xxx?l)\b/gi) || []).map(z => z.toUpperCase().replace(/\s/g, "")))];
+    const topics = [...new Set(mine.map(t => intentOf(norm(t))).filter(a => a && TOPIC[a.id]).map(a => TOPIC[a.id][tl ? 1 : 0]))];
+    const qs = [...new Set(mine)].filter(t => !["hi", "thanks", "human", "order"].includes(intentOf(norm(t))?.id)).slice(-6)
+      .map((t, i) => `${i + 1}. ${t.length > 140 ? t.slice(0, 137) + "..." : t}`);
+    const want = [items.join(", "), qty ? qty[1] + " pcs" : "", sizes.length ? (tl ? "size " : "sizes ") + sizes.join(", ") : ""].filter(Boolean).join(" · ");
+    // Nothing asked yet (or only "talk to a person"): just a friendly opener, so the chat doesn't start empty
+    if (!want && !topics.length && !qs.length) return { text: opener, tl, empty: true };
+    const lines = [tl ? "Hi Sublimo! Galing ako sa website ninyo." : "Hi Sublimo! I'm coming from your website."];
+    if (want) lines.push((tl ? "Interesado sa: " : "Interested in: ") + want);
+    if (topics.length) lines.push((tl ? "Tinanong: " : "Asked about: ") + topics.join(", "));
+    if (qs.length) lines.push("", tl ? "Mga tanong ko:" : "My questions:", ...qs);
+    return { text: lines.join("\n").slice(0, 1200), tl };
+  }
+
+  function answer(raw) {
+    const q = norm(raw), tl = siteTL() || TL_WORDS.test(raw);
+    let best = intentOf(q);
     // "just 3 pieces", "5 pcs lang": fewer than 10 pieces is a small-order question
     const few = raw.toLowerCase().match(/\b(\d{1,2})\s*(pcs?|pieces?|piraso|shirts?|jerseys?)\b/);
     if (few && +few[1] < 10 && (!best || ["order", "price", "hi", "thanks"].includes(best.id))) best = ANSWERS.find(a => a.id === "min");
@@ -237,7 +268,29 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { open(false); launch.focus(); } });
   $(".sbot-form").addEventListener("submit", e => { e.preventDefault(); ask(input.value); input.value = ""; });
   quick.addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) { const c = QUICK[+b.dataset.q]; ask(tlNow() ? c.say.tl : c.say.en); } });
-  log.addEventListener("click", e => { const a = e.target.closest("a.sbot-link"); if (a && !a.target) open(false); });
+  // The other "Message us" buttons on the site (outside the chat) carry the same summary, or the opener if nothing was asked.
+  // Links that already have their own message (like the order form's) are left alone.
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="' + MSGR + '"]');
+    if (!a || log.contains(a) || a.href.includes("?")) return;
+    a.href = MSGR + "?text=" + encodeURIComponent(summary().text);
+    setTimeout(() => { a.href = MSGR; }, 1000);
+  }, true);
+
+  log.addEventListener("click", e => {
+    const a = e.target.closest("a.sbot-link"); if (!a) return;
+    if (a.href.startsWith(MSGR)) {
+      const { text, tl, empty } = summary();
+      a.href = MSGR + "?text=" + encodeURIComponent(text);
+      if (!empty) {
+        try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (err) {}   // backup in case the app drops the text
+        setTimeout(() => { history.push({ from: "bot", text: tl
+          ? "Nailagay ko na ang mga tanong mo sa Messenger. I-tap lang ang Send. (Kung walang lumabas, naka-copy din ito, i-paste lang.)"
+          : "I've put your questions in the Messenger message box. Just tap Send. (If it shows up empty, it's also copied, so just paste it.)" }); save(); render(); }, 300);
+      }
+    }
+    if (!a.target) open(false);
+  });
   // Follow the site's EN / TL switch
   document.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(labels, 0); });
   labels();
