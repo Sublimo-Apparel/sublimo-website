@@ -276,11 +276,18 @@
     background: radial-gradient(circle at 35% 30%, #d9fff6 0 14%, #5cffdd 32%, #1b9e86 78%); box-shadow: 0 4px 5px rgb(0 0 0 / .45), inset 0 -2px 3px rgb(0 0 0 / .25); }
   .polaroid .pin::after { content: ""; position: absolute; left: 50%; top: 18px; width: 2px; height: 8px; margin-left: -1px; background: linear-gradient(#9aa, #556); border-radius: 1px; }
 
-  /* Worn-by-real-teams strip: one CSS animation on the GPU (no scroll work), pauses on hover */
+  /* Sliding photo strips (Home). Desktop: one CSS animation, pauses on hover.
+     Phones/tablets (no hover): a normal swipeable row that js/main.js scrolls slowly.
+     iPhone Safari can't draw one huge animated strip and shows it black, so it is never animated there. */
   .teams-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-  .teams-track { display: flex; gap: 10px; width: max-content; animation: teams 160s linear infinite; will-change: transform; }
+  .teams-track { display: flex; gap: 10px; width: max-content; animation: teams 160s linear infinite; }
   .teams-track-rev { animation-name: teams-rev; animation-duration: 120s; }
   .teams-strip:hover .teams-track, .teams-strip:focus-within .teams-track { animation-play-state: paused; }
+  @media (hover: none) {
+    .teams-strip { overflow-x: auto; overflow-y: hidden; mask-image: none; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .teams-strip::-webkit-scrollbar { display: none; }
+    .teams-track { animation: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .teams-strip { overflow-x: auto; scroll-snap-type: x mandatory; mask-image: none; }
     .teams-track { animation: none; } .teams-track > [aria-hidden="true"] { display: none; } .teams-track > * { scroll-snap-align: start; }

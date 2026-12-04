@@ -472,5 +472,34 @@
     });
   }
 
+  // Photo strips on touch screens: a normal swipeable row that scrolls itself slowly (see CSS note)
+  if (matchMedia("(hover: none)").matches && !reduce) {
+    $$(".teams-strip").forEach(strip => {
+      const track = $(".teams-track", strip); if (!track) return;
+      const rev = track.classList.contains("teams-track-rev"), speed = rev ? 34 : 28;   // pixels per second
+      let pos = 0, last = 0, holdUntil = 0, vis = false, ready = false;
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(strip);
+      const hold = ms => { holdUntil = Date.now() + ms; };
+      strip.addEventListener("touchstart", () => hold(1e9), { passive: true });
+      strip.addEventListener("touchend", () => hold(2500), { passive: true });
+      strip.addEventListener("click", () => hold(4000));
+      const step = t => {
+        const dt = last ? Math.min(t - last, 100) : 0; last = t;
+        const half = track.scrollWidth / 2;
+        if (half > strip.clientWidth) {
+          if (!ready) { pos = rev ? half : 0; strip.scrollLeft = pos; ready = true; }
+          if (vis && !document.hidden && Date.now() > holdUntil) {
+            if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;   // the visitor swiped: carry on from there
+            pos += (rev ? -1 : 1) * speed * dt / 1000;
+            if (pos >= half) pos -= half; else if (pos <= 0) pos += half;
+            strip.scrollLeft = pos;
+          } else pos = strip.scrollLeft;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
   if (hooks.length) { const loop = () => { hooks.forEach(f => f()); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 })();
