@@ -51,6 +51,10 @@
   const designs = { all: [], filter: "All", shown: PAGE };
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const src = p => String(p || "").replace(/^\/+/, "");   // keep paths relative (works on GitHub Pages)
+  // Small 480px WebP thumbnails for the gallery (img/designs/thumb/); the full image is only loaded when zoomed.
+  // A design added later without a thumbnail falls back to its full image (see the onerror below).
+  const thumb = p => src(p).replace(/^(img\/designs\/)([^/]+)\.(jpe?g|png|webp)$/i, "$1thumb/$2.webp");
+  const thumbImg = (d, attrs) => `<img src="${esc(thumb(d.image))}" onerror="this.onerror=null;this.src='${esc(src(d.image))}'" ${attrs}>`;
   const TYPE_TL = { "All": "Lahat", [SETS]: "Mga terno" };
   const code = d => "Layout/" + String(d.n).padStart(3, "0");
   const isNew = d => { if (!d.added) return false; const t0 = Date.parse(d.added); return !isNaN(t0) && (Date.now() - t0) / 864e5 <= NEW_DAYS; };
@@ -84,7 +88,7 @@
       const pieces = setOf(d).length;
       return `<article class="grid grid-rows-[auto_1fr] overflow-hidden border border-line bg-ink-2 transition-colors hover:border-mint">
         <button type="button" data-zoom data-design="${d.n}" data-src="${esc(src(d.image))}" data-cap="${esc(d.name)}" class="group relative block cursor-zoom-in overflow-hidden" aria-label="${esc(d.name)}: view larger">
-          <img src="${esc(src(d.image))}" alt="${esc(d.name)} ${esc(d.type)} mockup" loading="lazy" decoding="async" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+          ${thumbImg(d, `alt="${esc(d.name)} ${esc(d.type)} mockup" width="480" height="480" loading="lazy" decoding="async" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03]"`)}
           ${isNew(d) ? `<span class="absolute top-3 left-3 bg-mint px-2.5 py-1 font-display text-[.75rem] font-extrabold uppercase tracking-[.18em] text-[#04110e] shadow-lg">${lang === "tl" ? "Bago" : "New"}</span>` : ""}
           ${pieces > 1 ? `<span class="absolute top-3 right-3 flex items-center gap-1.5 bg-ink/85 px-2.5 py-1 font-display text-[.75rem] font-bold uppercase tracking-[.16em] text-paper backdrop-blur"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h4v6"/></svg>${lang === "tl" ? "Terno" : "Set"} · ${pieces}</span>` : ""}
         </button>
@@ -158,7 +162,7 @@
       </div>
       <div class="grid gap-5 p-5">
         <div class="flex items-center gap-4">
-          <img src="${esc(src(d.image))}" alt="" class="size-24 shrink-0 border border-line object-cover">
+          ${thumbImg(d, `alt="" class="size-24 shrink-0 border border-line object-cover"`)}
           <div class="grid gap-1"><small class="font-display text-[.76rem] font-bold uppercase tracking-[.18em] text-mint">${code(d)} · ${esc(d.type)}</small><b class="font-display text-[1.6rem] font-extrabold uppercase leading-[.95]">${esc(d.name)}</b>${d.set ? `<span class="text-[.9rem] text-muted">${tl ? "Bahagi ng terno" : "Part of the"} ${esc(d.set)} ${tl ? "" : "set"}</span>` : ""}</div>
         </div>
         <p class="text-[.95rem] text-muted-2">${tl ? "Dadalhin ka namin sa Messenger kasama ang mensaheng ito. Puwede kang magdagdag ng detalye (opsyonal) para mas mabilis ang quote." : "We'll open Messenger with this message. Add details if you like (optional) so we can quote you faster."}</p>

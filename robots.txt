@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sublimo-apparel.github.io/sublimo-website/sitemap.xml

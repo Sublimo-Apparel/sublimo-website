@@ -1,5 +1,547 @@
 [
   {
+    "image": "img/designs/infinet-polo.jpg",
+    "name": "Infinet Data Solution · Zip Polo",
+    "type": "Polo",
+    "set": "Infinet Data Solution",
+    "description": "White zip-collar polo with charcoal sleeves and orange-gold slashes, logo on the chest.",
+    "description_tl": "Puting zip-collar na polo na may charcoal na manggas at kahel-gintong guhit, logo sa dibdib.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/infinet-long-sleeves.jpg",
+    "name": "Infinet Data Solution · Long Sleeves",
+    "type": "Long sleeves",
+    "set": "Infinet Data Solution",
+    "description": "Long-sleeve version in light gray and charcoal with orange-gold slashes down the body and sleeves.",
+    "description_tl": "Long-sleeve na bersyon, light gray at charcoal na may kahel-gintong guhit sa katawan at manggas.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/harmony-shorts.jpg",
+    "name": "Harmony Shorts",
+    "type": "Shorts",
+    "set": "Harmony",
+    "description": "Royal blue digital-camo shorts with white side blocks and a red number.",
+    "description_tl": "Royal blue na digital-camo na shorts na may puting block sa gilid at pulang numero.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/deped-faculty-zip.jpg",
+    "name": "DepEd Faculty · Zip Polo",
+    "type": "Polo",
+    "description": "White zip polo with navy sleeves, gold and blue outline cubes and navy-orange sweeping stripes.",
+    "description_tl": "Puting zip polo na may navy na manggas, ginto at asul na outline na cube at navy-kahel na guhit.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/drunken-dinks-gold.jpg",
+    "name": "Drunken Dinks · Gold",
+    "type": "Shirt",
+    "set": "Drunken Dinks",
+    "description": "Cream-to-gold shirt with the beer-mug crest, splashing beer and pickleballs.",
+    "description_tl": "Cream papuntang gintong shirt na may beer-mug na crest, tumatapong beer at pickleball.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/knights.jpg",
+    "name": "Knights",
+    "type": "Jersey",
+    "set": "Knights",
+    "description": "White and royal blue split jersey with a knight helmet mascot and vertical KNIGHTS lettering.",
+    "description_tl": "Puti at royal blue na hating jersey na may knight helmet na mascot at patayong KNIGHTS na sulat.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/knights-shorts.jpg",
+    "name": "Knights Shorts",
+    "type": "Shorts",
+    "set": "Knights",
+    "description": "Royal blue shorts with white slash stripes and the knight mark.",
+    "description_tl": "Royal blue na shorts na may puting pahilis na guhit at marka ng knight.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/omerta.jpg",
+    "name": "Omerta",
+    "type": "Jersey",
+    "set": "Omerta",
+    "description": "Black jersey with a hush-gesture graphic, faint tonal pattern, blue-and-red side stripes and a verse on the back.",
+    "description_tl": "Itim na jersey na may hush na graphic, manipis na pattern, asul at pulang guhit sa gilid at verse sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/omerta-shorts.jpg",
+    "name": "Omerta Shorts",
+    "type": "Shorts",
+    "set": "Omerta",
+    "description": "Black tonal-pattern shorts with blue-and-red stripes and the Omerta mark.",
+    "description_tl": "Itim na shorts na may tonal pattern, asul at pulang guhit at marka ng Omerta.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pedersen.jpg",
+    "name": "Pedersen",
+    "type": "Jersey",
+    "set": "Pedersen",
+    "description": "Gold jersey with black side panels, pixel camo accents and a motto on the back.",
+    "description_tl": "Gintong jersey na may itim na panel sa gilid, pixel camo at motto sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pedersen-shorts.jpg",
+    "name": "Pedersen Shorts",
+    "type": "Shorts",
+    "set": "Pedersen",
+    "description": "Black shorts with a gold waistband, pixel camo side panels and gold number.",
+    "description_tl": "Itim na shorts na may gintong baywang, pixel camo sa gilid at gintong numero.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pinagbobong-bhw.jpg",
+    "name": "Barangay Pinagbobong · Health Worker",
+    "type": "Shirt",
+    "set": "Barangay Pinagbobong",
+    "description": "Teal and white BHW shirt with orange-and-green waves, a caduceus and health icons.",
+    "description_tl": "Teal at puting shirt ng BHW na may kahel at berdeng alon, caduceus at health icons.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pinagbobong-cbms.jpg",
+    "name": "Barangay Pinagbobong · CBMS",
+    "type": "Shirt",
+    "set": "Barangay Pinagbobong",
+    "description": "White shirt with teal sleeves and sweeping teal, orange and navy stripes at the hem.",
+    "description_tl": "Puting shirt na may teal na manggas at teal, kahel at navy na guhit sa laylayan.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pinagbobong-tanod.jpg",
+    "name": "Barangay Pinagbobong · Tanod",
+    "type": "Shirt",
+    "set": "Barangay Pinagbobong",
+    "description": "Red, blue and black shirt with the Philippine sun and map in flag colors.",
+    "description_tl": "Pula, asul at itim na shirt na may araw at mapa ng Pilipinas sa kulay ng watawat.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pinagbobong-chairman.jpg",
+    "name": "Barangay Pinagbobong · Chairman",
+    "type": "Polo",
+    "set": "Barangay Pinagbobong",
+    "description": "Gray polo with navy yoke and sleeves, orange chevrons and tire-track texture.",
+    "description_tl": "Gray na polo na may navy na itaas at manggas, kahel na chevron at bakas ng gulong.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pinagbobong-cdw.jpg",
+    "name": "Barangay Pinagbobong · CDW",
+    "type": "Polo",
+    "set": "Barangay Pinagbobong",
+    "description": "White ladies' polo with purple and pink waves and a row of figures holding hands at the hem.",
+    "description_tl": "Puting pambabaeng polo na may purple at pink na alon at hanay ng magkahawak-kamay sa laylayan.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pitipiwpiw.jpg",
+    "name": "Barangay Pitipiwpiw",
+    "type": "Jersey",
+    "set": "Barangay Pitipiwpiw",
+    "description": "Forest green jersey with white and gold side bolts and a playful back tagline.",
+    "description_tl": "Forest green na jersey na may puti at gintong kidlat sa gilid at nakakatuwang tagline sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/pitipiwpiw-shorts.jpg",
+    "name": "Barangay Pitipiwpiw Shorts",
+    "type": "Shorts",
+    "set": "Barangay Pitipiwpiw",
+    "description": "Forest green shorts with white and gold side panels and hem.",
+    "description_tl": "Forest green na shorts na may puti at gintong panel sa gilid at laylayan.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/st-joseph.jpg",
+    "name": "St. Joseph",
+    "type": "Jersey",
+    "set": "St. Joseph",
+    "description": "Classic red jersey with white piping and drop-shadow numbers.",
+    "description_tl": "Klasikong pulang jersey na may puting piping at numerong may anino.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/st-joseph-shorts.jpg",
+    "name": "St. Joseph Shorts",
+    "type": "Shorts",
+    "set": "St. Joseph",
+    "description": "Red and black curved-panel shorts with white stars.",
+    "description_tl": "Pula at itim na shorts na may kurbadong panel at puting bituin.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/survivors.jpg",
+    "name": "Survivors",
+    "type": "Jersey",
+    "set": "Survivors",
+    "description": "Navy jersey with white piping and drop-shadow numbers.",
+    "description_tl": "Navy na jersey na may puting piping at numerong may anino.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/survivors-shorts.jpg",
+    "name": "Survivors Shorts",
+    "type": "Shorts",
+    "set": "Survivors",
+    "description": "Navy and black curved-panel shorts with white stars.",
+    "description_tl": "Navy at itim na shorts na may kurbadong panel at puting bituin.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/zeus.jpg",
+    "name": "Zeus",
+    "type": "Jersey",
+    "set": "Zeus",
+    "description": "Navy jersey with a faint lightning crest, star trails and a white-and-red curved side panel.",
+    "description_tl": "Navy na jersey na may manipis na kidlat na crest, mga bituin at puti-at-pulang kurbadong panel sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/zeus-shorts.jpg",
+    "name": "Zeus Shorts",
+    "type": "Shorts",
+    "set": "Zeus",
+    "description": "Navy shorts with star trails and white-and-red curved side panels.",
+    "description_tl": "Navy na shorts na may mga bituin at puti-at-pulang kurbadong panel sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/basud-nutrition-scholar.jpg",
+    "name": "Barangay Basud · Nutrition Scholar",
+    "type": "Polo",
+    "description": "Lime green polo with white triangle mosaic, script initials and a big barangay seal wrapping the hem.",
+    "description_tl": "Lime green na polo na may puting triangle mosaic, script na initials at malaking seal ng barangay sa laylayan.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/tubig-natin.jpg",
+    "name": "Tubig Natin Water Station",
+    "type": "Shirt",
+    "description": "White-to-blue gradient staff shirt with the water station logo and tagline on the back.",
+    "description_tl": "Puti papuntang asul na gradient na shirt ng staff na may logo ng water station at tagline sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/thunder-wolves.jpg",
+    "name": "Thunder Wolves",
+    "type": "Jersey",
+    "description": "White jersey with green tribal side panels, a faint triangle pattern and blackletter lettering.",
+    "description_tl": "Puting jersey na may berdeng tribal sa gilid, manipis na triangle pattern at blackletter na sulat.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/desalvacion.jpg",
+    "name": "DeSalvacion",
+    "type": "Jersey",
+    "set": "DeSalvacion",
+    "description": "Forest green jersey with gold laurel side panels and a praying Madonna fading into the body.",
+    "description_tl": "Forest green na jersey na may gintong laurel sa gilid at nagdarasal na Madonna na kumukupas sa katawan.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/desalvacion-shorts.jpg",
+    "name": "DeSalvacion Shorts",
+    "type": "Shorts",
+    "set": "DeSalvacion",
+    "description": "Green shorts with gold laurel stripes and a quote across the back waistband.",
+    "description_tl": "Berdeng shorts na may gintong laurel na guhit at quote sa likod ng baywang.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/panthers.jpg",
+    "name": "Panthers",
+    "type": "Jersey",
+    "set": "Panthers",
+    "description": "Black-to-gray fade jersey with a snarling panther crest and angular side panels.",
+    "description_tl": "Itim papuntang gray na fade na jersey na may umuungol na panther crest at matutulis na panel sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/panthers-shorts.jpg",
+    "name": "Panthers Shorts",
+    "type": "Shorts",
+    "set": "Panthers",
+    "description": "Gray-to-black fade shorts with the panther crest and matching side panels.",
+    "description_tl": "Gray papuntang itim na fade na shorts na may panther crest at katugmang panel sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/dark-dynasty.jpg",
+    "name": "Dark Dynasty",
+    "type": "Jersey",
+    "set": "Dark Dynasty",
+    "description": "Black jersey with gold-and-silver stars, striped side panels and a verse on the back.",
+    "description_tl": "Itim na jersey na may ginto at pilak na bituin, guhit sa gilid at verse sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/dark-dynasty-shorts.jpg",
+    "name": "Dark Dynasty Shorts",
+    "type": "Shorts",
+    "set": "Dark Dynasty",
+    "description": "Black shorts with the same gold-and-silver stars and striped side panels.",
+    "description_tl": "Itim na shorts na may parehong ginto at pilak na bituin at guhit sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/bangkilingan-ballers.jpg",
+    "name": "Bangkilingan Ballers",
+    "type": "Jersey",
+    "set": "Bangkilingan Ballers",
+    "description": "Black-to-red jersey with burst lines, a diamond grid and a player photo on the back.",
+    "description_tl": "Itim papuntang pula na jersey na may burst lines, diamond grid at litrato ng player sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/bangkilingan-ballers-shorts.jpg",
+    "name": "Bangkilingan Ballers Shorts",
+    "type": "Shorts",
+    "set": "Bangkilingan Ballers",
+    "description": "Black shorts fading into a red diamond grid.",
+    "description_tl": "Itim na shorts na kumukupas papunta sa pulang diamond grid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/airplane-mode.jpg",
+    "name": "Airplane Mode",
+    "type": "Jersey",
+    "set": "Airplane Mode",
+    "description": "Black-to-purple jersey with a runway down the front, ladder side stripes and coordinates on the back.",
+    "description_tl": "Itim papuntang purple na jersey na may runway sa harap, ladder na guhit sa gilid at coordinates sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/airplane-mode-shorts.jpg",
+    "name": "Airplane Mode Shorts",
+    "type": "Shorts",
+    "set": "Airplane Mode",
+    "description": "Black-to-purple shorts with white piping and a plane on the leg.",
+    "description_tl": "Itim papuntang purple na shorts na may puting piping at eroplano sa hita.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/batangas-blade.jpg",
+    "name": "Batangas Blade",
+    "type": "Jersey",
+    "set": "Batangas Blade",
+    "description": "Royal blue jersey with clean white side stripes and a light distressed texture.",
+    "description_tl": "Royal blue na jersey na may simpleng puting guhit sa gilid at bahagyang distressed na tekstura.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/batangas-blade-shorts.jpg",
+    "name": "Batangas Blade Shorts",
+    "type": "Shorts",
+    "set": "Batangas Blade",
+    "description": "Royal blue shorts with white side panels.",
+    "description_tl": "Royal blue na shorts na may puting panel sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/lourdes-bombon.jpg",
+    "name": "Our Lady of Lourdes Bombon",
+    "type": "Jersey",
+    "set": "Our Lady of Lourdes Bombon",
+    "description": "White front with blue geometric line pattern on the yoke and sides, all-blue patterned back.",
+    "description_tl": "Puting harap na may asul na geometric line pattern sa itaas at gilid, buong asul na likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/lourdes-bombon-shorts.jpg",
+    "name": "Our Lady of Lourdes Bombon Shorts",
+    "type": "Shorts",
+    "set": "Our Lady of Lourdes Bombon",
+    "description": "Blue geometric-pattern shorts with white hem stripes and the barangay seal.",
+    "description_tl": "Asul na geometric pattern na shorts na may puting guhit sa laylayan at seal ng barangay.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/cinco-hoopers.jpg",
+    "name": "Cinco Hoopers",
+    "type": "Jersey",
+    "set": "Cinco Hoopers",
+    "description": "Navy jersey with a red-and-white wordmark between gold lines and a gold back number.",
+    "description_tl": "Navy na jersey na may pula at puting pangalan sa pagitan ng gintong linya at gintong numero sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/cinco-hoopers-shorts.jpg",
+    "name": "Cinco Hoopers Shorts",
+    "type": "Shorts",
+    "set": "Cinco Hoopers",
+    "description": "Navy shorts with a gold waistband, gold piping and number.",
+    "description_tl": "Navy na shorts na may gintong baywang, gintong piping at numero.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/grocers-hub.jpg",
+    "name": "Grocer's Hub Minimart",
+    "type": "Shirt",
+    "description": "White-to-aqua low-poly shirt with brush-script lettering and the store logo wrapping the sides.",
+    "description_tl": "Puti papuntang aqua na low-poly na shirt na may brush-script na sulat at logo ng tindahan sa gilid.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/verdant-vipers.jpg",
+    "name": "Verdant Vipers",
+    "type": "Jersey",
+    "set": "Verdant Vipers",
+    "description": "Black jersey with green and white slashes, snakeskin texture, a viper mascot and a Bible verse on the back.",
+    "description_tl": "Itim na jersey na may berde at puting guhit, tekstura ng balat ng ahas, viper na mascot at Bible verse sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/verdant-vipers-shirt.jpg",
+    "name": "Verdant Vipers Shirt",
+    "type": "Shirt",
+    "set": "Verdant Vipers",
+    "description": "V-neck shirt version of the Verdant Vipers jersey, same snakeskin and green slashes.",
+    "description_tl": "V-neck na shirt na bersyon ng Verdant Vipers jersey, parehong snakeskin at berdeng guhit.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/barako-ballers.jpg",
+    "name": "Barako Ballers",
+    "type": "Jersey",
+    "set": "Barako Ballers",
+    "description": "White front with a flaming basketball crest, purple back with a big number and a quote.",
+    "description_tl": "Puting harap na may nagliliyab na basketball crest, purple na likod na may malaking numero at quote.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/barako-ballers-shorts.jpg",
+    "name": "Barako Ballers Shorts",
+    "type": "Shorts",
+    "set": "Barako Ballers",
+    "description": "Purple honeycomb shorts with white side stripes, team crest and number.",
+    "description_tl": "Purple na honeycomb na shorts na may puting guhit sa gilid, crest ng team at numero.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/siete.jpg",
+    "name": "Siete",
+    "type": "Jersey",
+    "set": "Siete",
+    "description": "Black jersey with gold lightning bolts down the sides and a gold Siete 7 crest.",
+    "description_tl": "Itim na jersey na may gintong kidlat sa gilid at gintong Siete 7 na crest.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/siete-shorts.jpg",
+    "name": "Siete Shorts",
+    "type": "Shorts",
+    "set": "Siete",
+    "description": "Black shorts with gold lightning bolts, team mark and number.",
+    "description_tl": "Itim na shorts na may gintong kidlat, marka ng team at numero.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/gotalap.jpg",
+    "name": "Gotalap",
+    "type": "Jersey",
+    "description": "Black-to-maroon fade with polka-dot side panels and a big outlined back number.",
+    "description_tl": "Itim papuntang maroon na fade na may polka-dot sa gilid at malaking numero sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/vani-adventures-shirt.jpg",
+    "name": "Vani Adventures Shirt",
+    "type": "Shirt",
+    "set": "Vani Adventures",
+    "description": "Short-sleeve version of the Vani Adventures ride shirt: red tire tracks, compass and a sunset camp badge.",
+    "description_tl": "Short-sleeve na bersyon ng Vani Adventures: pulang bakas ng gulong, compass at sunset na camp badge.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/this-paddle-bites.jpg",
+    "name": "This Paddle Bites",
+    "type": "Shirt",
+    "description": "Navy pickleball shirt with hand-drawn monsters in front and sponsor logos on the back.",
+    "description_tl": "Navy na pickleball shirt na may drawing na halimaw sa harap at logo ng sponsors sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/maroon-concept.jpg",
+    "name": "Maroon Concept",
+    "type": "Shirt",
+    "description": "Black-to-white low-poly fade with the events company logo and a script tagline on the back.",
+    "description_tl": "Itim papuntang puti na low-poly fade na may logo ng events company at script na tagline sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/tnhs-alumni-binza.jpg",
+    "name": "TNHS Alumni · Binza Mayor",
+    "type": "Shirt",
+    "description": "Red and cream alumni shirt with cherry blossoms, gold butterflies and a holographic script.",
+    "description_tl": "Pula at cream na alumni shirt na may cherry blossoms, gintong paru-paro at holographic na script.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/bonot-chief-tanod.jpg",
+    "name": "Barangay Bonot · Chief Tanod",
+    "type": "Shirt",
+    "description": "White V-neck with blue paint splashes, halftone dots and a light blue floral hem.",
+    "description_tl": "Puting V-neck na may asul na pinta, halftone na tuldok at mapusyaw na asul na bulaklak sa laylayan.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/smnhs-zip-polo.jpg",
+    "name": "San Miguel NHS · Zip Polo",
+    "type": "Polo",
+    "description": "Zip-collar polo in white, yellow and royal blue with circuit lines.",
+    "description_tl": "Zip-collar na polo na puti, dilaw at royal blue na may circuit na linya.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/siklab-youth-camp.jpg",
+    "name": "SIKLAB Youth Camp 2026",
+    "type": "Polo",
+    "description": "White polo with orange, yellow and blue waves and Baybayin lettering in front.",
+    "description_tl": "Puting polo na may kahel, dilaw at asul na alon at Baybayin na sulat sa harap.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/queensmed.jpg",
+    "name": "QueensMed Clinic",
+    "type": "Polo",
+    "description": "White and gray staff polo with the clinic logo and the job title on the back.",
+    "description_tl": "Puti at gray na polo ng staff na may logo ng clinic at posisyon sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/kasurog.jpg",
+    "name": "Kasurog · Maymaya",
+    "type": "Polo",
+    "description": "Navy and light gray polo with a diagonal split and big Kasurog lettering on the back.",
+    "description_tl": "Navy at light gray na polo na may pahilis na hati at malaking Kasurog na sulat sa likod.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/sanrho-builders-navy.jpg",
+    "name": "Sanrho Builders · Navy",
+    "type": "Polo",
+    "description": "Navy, white and gray block polo with striped collar and cuffs.",
+    "description_tl": "Navy, puti at gray na block polo na may guhit na kwelyo at manggas.",
+    "added": "2026-12-04"
+  },
+  {
+    "image": "img/designs/tabaco-rising.jpg",
+    "name": "Tabaco Rising",
+    "type": "Warmer",
+    "description": "Royal blue hooded warmer with the Tabaco City Rising crest and a big back number.",
+    "description_tl": "Royal blue na warmer na may hood, Tabaco City Rising na crest at malaking numero sa likod.",
+    "added": "2026-12-04"
+  },
+  {
     "image": "img/designs/sublimo-beyond-the-limit.jpg",
     "name": "Sublimo · Beyond the Limit",
     "type": "Singlet",
@@ -29,7 +571,8 @@
     "type": "Long sleeves",
     "description": "Black and red tire-track print with a compass and a sunset camp badge.",
     "description_tl": "Itim at pulang tire-track print na may compass at badge ng camping sa takipsilim.",
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "set": "Vani Adventures"
   },
   {
     "image": "img/designs/smnhs-techpro.jpg",
@@ -236,7 +779,8 @@
     "name": "Harmony",
     "type": "Jersey",
     "description": "Royal blue digital camo with red numbers.",
-    "description_tl": "Royal blue na digital camo na may pulang numero."
+    "description_tl": "Royal blue na digital camo na may pulang numero.",
+    "set": "Harmony"
   },
   {
     "image": "img/designs/miss-teen-karagumoy.jpg",
@@ -532,7 +1076,8 @@
     "name": "Drunken Dinks",
     "type": "Shirt",
     "description": "Black and gold with a beer-mug pickleball logo and bubbles.",
-    "description_tl": "Itim at gold na may beer mug na logo at bula."
+    "description_tl": "Itim at gold na may beer mug na logo at bula.",
+    "set": "Drunken Dinks"
   },
   {
     "image": "img/designs/club-32.jpg",
