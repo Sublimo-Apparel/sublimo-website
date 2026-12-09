@@ -284,18 +284,67 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
   addEventListener("resize", () => { if (innerWidth >= 1024 && !menu.hidden) setMenu(false); });
 
-  /* ---------- In-page links (native scrolling: no scroll-jacking, no lag) ---------- */
+  /* ---------- Smooth jumps ----------
+     One short eased glide for every jump (section links, back to top), the same on phones and computers.
+     It is capped at ~0.7s however far it goes, and stops at once if the person scrolls or touches the screen. */
+  let glideRaf = 0;
+  const stopGlide = () => { cancelAnimationFrame(glideRaf); glideRaf = 0; };
+  ["wheel", "touchstart", "keydown"].forEach(t => addEventListener(t, stopGlide, { passive: true }));
+  const glide = (to, done) => {
+    stopGlide();
+    const from = scrollY, dist = to - from;
+    if (reduce || Math.abs(dist) < 2) { scrollTo(0, to); done && done(); return; }
+    const dur = Math.min(700, Math.max(320, 220 + Math.abs(dist) * 0.12)), t0 = performance.now();
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + dist * ease(p));
+      if (p < 1) glideRaf = requestAnimationFrame(step); else { glideRaf = 0; done && done(); }
+    };
+    glideRaf = requestAnimationFrame(step);
+  };
+  // A thin mint line sweeps under the section's title when you land on it
+  const arrive = el => {
+    if (reduce) return;
+    const h = el.matches(".label, h2, h3") ? el : $(".label, h2", el); if (!h) return;
+    h.classList.remove("arrive"); void h.offsetWidth; h.classList.add("arrive");
+    setTimeout(() => h.classList.remove("arrive"), 1200);
+  };
+
+  /* ---------- In-page links ---------- */
   const subnav = $("#subnav");
   const offset = () => hdr.offsetHeight + (subnav ? subnav.offsetHeight : 0) + 8;
   $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"); if (id.length < 2) return;
     const el = $(id); if (!el) return;
     e.preventDefault();
-    const top = el.getBoundingClientRect().top + scrollY - offset();
-    const near = Math.abs(top - scrollY) < innerHeight * 1.2;   // short hops glide on desktop; long ones jump straight there
-    scrollTo({ top, behavior: (!reduce && fine && near) ? "smooth" : "instant" });
+    glide(Math.max(0, el.getBoundingClientRect().top + scrollY - offset()), () => arrive(el));
     history.replaceState(null, "", id);
   }));
+
+  /* ---------- Back to top ---------- */
+  {
+    const tl = () => document.documentElement.lang === "tl";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "to-top";
+    b.innerHTML = '<svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg>' +
+      '<svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    const label = () => b.setAttribute("aria-label", tl() ? "Bumalik sa itaas" : "Back to top");
+    label(); new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    document.body.appendChild(b);
+    const ring = $(".to-top-ring circle", b), C = 2 * Math.PI * 22;
+    ring.style.strokeDasharray = C;
+    let tick = false;
+    const upd = () => {
+      tick = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      b.classList.toggle("show", scrollY > innerHeight * 1.1);
+      ring.style.strokeDashoffset = C * (1 - (max > 0 ? Math.min(1, scrollY / max) : 0));
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener("resize", upd); upd();
+    b.addEventListener("click", () => { glide(0); history.replaceState(null, "", location.pathname + location.search); });
+  }
 
   /* ---------- Section sub-navbar: highlight the section in view ---------- */
   if (subnav) {
@@ -419,8 +468,9 @@
 
   // Reveal on scroll
   const rvSel = "[data-rv-item], .label, .lede, .stat, .chip, .item, .step, .tabs";
-  if (!reduce && fine && "IntersectionObserver" in window) {   // phones: no fade-ins, content is simply there
-    const els = $$(rvSel).filter(el => !el.closest(".hero, .page-head, .menu, .assemble, header, #subnav") && el.getBoundingClientRect().top > innerHeight);
+  // Computers: most blocks fade up. Phones: only section titles, to keep scrolling light.
+  if (!reduce && "IntersectionObserver" in window) {
+    const els = $$(fine ? rvSel : ".section .label, .section h2").filter(el => !el.closest(".hero, .page-head, .menu, .assemble, header, #subnav") && el.getBoundingClientRect().top > innerHeight);
     els.forEach(el => { el.classList.add("rv"); const sib = [...el.parentElement.children].filter(c => c.matches(rvSel)); el.style.transitionDelay = Math.min(sib.indexOf(el), 3) * 50 + "ms"; });
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); if (e.target.classList.contains("label")) scramble(e.target, 650); } }), { rootMargin: "0px 0px 15% 0px" });   // start just BEFORE things scroll into view
     els.forEach(el => io.observe(el));
