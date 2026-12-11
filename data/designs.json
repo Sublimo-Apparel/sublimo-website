@@ -1,5 +1,165 @@
 [
   {
+    "image": "img/designs/run-with-purpose.jpg",
+    "name": "Sublimo · Run With Purpose",
+    "type": "Singlet",
+    "description": "Black-to-white fade mesh singlet with the Sublimo wordmark and slogan in front.",
+    "description_tl": "Itim papuntang puting fade na mesh singlet na may Sublimo wordmark at slogan sa harap.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/keep-moving-forward.jpg",
+    "name": "Sublimo · Keep Moving Forward",
+    "type": "Singlet",
+    "description": "White singlet with teal shard stripes sweeping up from the hem.",
+    "description_tl": "Puting singlet na may teal na matutulis na guhit mula sa laylayan.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/endure-adapt-overcome.jpg",
+    "name": "Sublimo · Endure. Adapt. Overcome.",
+    "type": "Singlet",
+    "description": "Black singlet with glossy red slashes and a distressed city-skyline wordmark.",
+    "description_tl": "Itim na singlet na may makintab na pulang guhit at distressed na skyline na wordmark.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/run-without-limits.jpg",
+    "name": "Sublimo · Run Without Limits",
+    "type": "Singlet",
+    "description": "Navy singlet with flowing blue contour lines across the lower half.",
+    "description_tl": "Navy na singlet na may dumadaloy na asul na contour lines sa ibaba.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/breathe-run-repeat.jpg",
+    "name": "Sublimo · Breathe. Run. Repeat.",
+    "type": "Singlet",
+    "description": "Black singlet with orange pixel embers rising from the hem.",
+    "description_tl": "Itim na singlet na may kahel na pixel embers mula sa laylayan.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/unstoppable-every-step.jpg",
+    "name": "Sublimo · Unstoppable Every Step",
+    "type": "Singlet",
+    "description": "Black-to-purple halftone dot fade, front and back.",
+    "description_tl": "Itim papuntang purple na halftone dots, harap at likod.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/miles-make-champions.jpg",
+    "name": "Sublimo · Miles Make Champions",
+    "type": "Singlet",
+    "description": "Black singlet with purple sweep stripes and big NO LIMITS brush lettering on the back.",
+    "description_tl": "Itim na singlet na may purple na guhit at malaking NO LIMITS na brush lettering sa likod.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/earn-your-miles.jpg",
+    "name": "Sublimo · Earn Your Miles",
+    "type": "Singlet",
+    "description": "Black singlet with neon-lime side panels, wireframe hills and EVERY STEP COUNTS on the back.",
+    "description_tl": "Itim na singlet na may neon-lime na gilid, wireframe na burol at EVERY STEP COUNTS sa likod.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/ignition.jpg",
+    "name": "Sublimo · Ignition · Fuel Your Passion",
+    "type": "Singlet",
+    "description": "Black singlet with red halftone and topographic waves; PAIN IS YOUR FUEL on the back.",
+    "description_tl": "Itim na singlet na may pulang halftone at topographic waves; PAIN IS YOUR FUEL sa likod.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/rise-beyond-limits.jpg",
+    "name": "Sublimo · Rise Beyond Limits",
+    "type": "Singlet",
+    "description": "Black singlet with blue-to-red light streaks and a stacked back slogan.",
+    "description_tl": "Itim na singlet na may asul-pulang light streaks at nakapatong na slogan sa likod.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/run-smile-repeat.jpg",
+    "name": "Sublimo · Run. Smile. Repeat.",
+    "type": "Singlet",
+    "description": "Pink-to-yellow gradient singlet with chevron pattern and a red chest band.",
+    "description_tl": "Pink papuntang dilaw na gradient na singlet na may chevron pattern at pulang banda sa dibdib.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/every-mile-matters.jpg",
+    "name": "Sublimo · Every Mile Matters",
+    "type": "Singlet",
+    "description": "White singlet with navy speed lines fading toward the hem.",
+    "description_tl": "Puting singlet na may navy na speed lines na kumukupas pababa.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/one-goal-one-finish-line.jpg",
+    "name": "Sublimo · One Goal. One Finish Line.",
+    "type": "Singlet",
+    "description": "White singlet with bold blue paint-splash diagonals.",
+    "description_tl": "Puting singlet na may matapang na asul na paint-splash na pahilis.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/run-beyond-limits.jpg",
+    "name": "Sublimo · Run Beyond Limits",
+    "type": "Singlet",
+    "description": "Black singlet with red hexagon halftone camo.",
+    "description_tl": "Itim na singlet na may pulang hexagon halftone na camo.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/fueled-by-determination.jpg",
+    "name": "Sublimo · Fueled by Determination",
+    "type": "Singlet",
+    "description": "Black and gray camo singlet with red glitch slashes.",
+    "description_tl": "Itim at gray na camo na singlet na may pulang glitch na guhit.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/create-wear-repeat-green.jpg",
+    "name": "Sublimo · Create · Wear · Repeat (Green)",
+    "type": "Singlet",
+    "description": "White singlet with neon-green and black brushstroke diagonals.",
+    "description_tl": "Puting singlet na may neon-green at itim na brushstroke na pahilis.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/create-wear-repeat-violet.jpg",
+    "name": "Sublimo · Create · Wear · Repeat (Violet)",
+    "type": "Singlet",
+    "description": "Navy singlet with cyan, blue and violet light streaks.",
+    "description_tl": "Navy na singlet na may cyan, asul at violet na light streaks.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/race-your-best.jpg",
+    "name": "Sublimo · Race Your Best",
+    "type": "Singlet",
+    "description": "White singlet with teal halftone bands and a slanted outlined wordmark.",
+    "description_tl": "Puting singlet na may teal na halftone bands at pahilig na outlined wordmark.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/create-wear-repeat-magenta.jpg",
+    "name": "Sublimo · Create · Wear · Repeat (Magenta)",
+    "type": "Singlet",
+    "description": "Indigo-to-magenta gradient singlet with white chevron side stripes.",
+    "description_tl": "Indigo papuntang magenta na gradient na singlet na may puting chevron sa gilid.",
+    "added": "2026-12-11"
+  },
+  {
+    "image": "img/designs/never-miss-a-stride.jpg",
+    "name": "Sublimo · Never Miss a Stride",
+    "type": "Singlet",
+    "description": "Black singlet with an aurora gradient of teal, magenta, orange and lime.",
+    "description_tl": "Itim na singlet na may aurora gradient na teal, magenta, kahel at lime.",
+    "added": "2026-12-11"
+  },
+  {
     "image": "img/designs/infinet-polo.jpg",
     "name": "Infinet Data Solution · Zip Polo",
     "type": "Polo",
